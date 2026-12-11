@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#152820"/>
+      <stop offset="1" stop-color="#09110D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="302" y1="124" x2="394" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8F2DF"/>
+      <stop offset="1" stop-color="#8DC6A1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="144" fill="url(#tile)"/>
+  <path d="M104 148V364" stroke="#F5F5EF" stroke-width="38" stroke-linecap="round"/>
+  <path d="M117 252L225 160M117 260L225 352" stroke="#F5F5EF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M263 154H308C366 154 398 193 398 256S366 358 308 358H263V154Z" stroke="#F5F5EF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M306 154H337" stroke="url(#accent)" stroke-width="38" stroke-linecap="round"/>
+</svg>
