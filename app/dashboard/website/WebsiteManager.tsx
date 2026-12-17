@@ -9,13 +9,44 @@ import type { ManagedDomain, WebsiteSettings } from "./types";
 import { defaultOrganizationSubdomain } from "@/lib/organization-subdomain";
 
 const inputClass = "mt-1.5 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-sm text-[#18241b] outline-none placeholder:text-black/35 focus:border-emerald-700 focus:ring-4 focus:ring-emerald-800/10 dark:border-white/15 dark:bg-[#0e1510] dark:text-white";
-const defaultWebsite = (name: string, slug: string): WebsiteSettings => ({ title: name, description: "", contact_email: "", contact_phone: "", logo_data_url: null, hero_image_data_url: null, theme_color: "#173c27", business_address: "", location_url: "", show_address: 0, show_email: 1, show_phone: 1, subdomain: defaultOrganizationSubdomain(slug), published: 0 });
+const defaultWebsite = (name: string, slug: string): WebsiteSettings => ({ title: name, description: "", contact_email: "", contact_phone: "", logo_data_url: null, pwa_icon_data_url: null, hero_image_data_url: null, theme_color: "#173c27", business_address: "", location_url: "", show_address: 0, show_email: 1, show_phone: 1, subdomain: defaultOrganizationSubdomain(slug), published: 0 });
+
+async function createPwaIcon(file: File) {
+  const image = await createImageBitmap(file);
+  try {
+    for (const size of [512, 384, 256, 192]) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("This browser cannot prepare the app icon.");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, size, size);
+      const scale = Math.min((size * 0.78) / image.width, (size * 0.78) / image.height);
+      const width = image.width * scale;
+      const height = image.height * scale;
+      context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) continue;
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not prepare the app icon."));
+        reader.onerror = () => reject(new Error("Could not prepare the app icon."));
+        reader.readAsDataURL(blob);
+      });
+      if (dataUrl.length <= 480_000) return dataUrl;
+    }
+  } finally {
+    image.close();
+  }
+  throw new Error("This image is too detailed for a clear app icon. Please choose a simpler logo.");
+}
 
 export default function WebsiteManager({ organizationId, organizationName, organizationSlug, role, organizations, initialWebsite, initialDomains, domainCreditExpiresAt }: {
   organizationId: string; organizationName: string; organizationSlug: string; role: "owner" | "admin" | "member"; organizations: Organization[]; initialWebsite: WebsiteSettings | null; initialDomains: ManagedDomain[]; domainCreditExpiresAt: number | null;
 }) {
   const [website, setWebsite] = useState<WebsiteSettings>(initialWebsite
-    ? { ...initialWebsite, subdomain: initialWebsite.subdomain || defaultOrganizationSubdomain(organizationSlug) }
+    ? { ...initialWebsite, pwa_icon_data_url: initialWebsite.pwa_icon_data_url || null, subdomain: initialWebsite.subdomain || defaultOrganizationSubdomain(organizationSlug) }
     : defaultWebsite(organizationName, organizationSlug));
   const [liveSubdomain, setLiveSubdomain] = useState<string | null>(initialWebsite?.published
     ? initialWebsite.subdomain || defaultOrganizationSubdomain(organizationSlug)
@@ -33,7 +64,7 @@ export default function WebsiteManager({ organizationId, organizationName, organ
     try {
       const response = await fetch("/api/organization/website", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         title: website.title, subdomain: website.subdomain, description: website.description, contactEmail: website.contact_email, contactPhone: website.contact_phone,
-        logoDataUrl: website.logo_data_url, themeColor: website.theme_color, published: Boolean(website.published),
+        logoDataUrl: website.logo_data_url, pwaIconDataUrl: website.pwa_icon_data_url, themeColor: website.theme_color, published: Boolean(website.published),
         heroImageDataUrl: website.hero_image_data_url, businessAddress: website.business_address, locationUrl: website.location_url,
         showAddress: Boolean(website.show_address), showEmail: Boolean(website.show_email), showPhone: Boolean(website.show_phone),
       }) });
@@ -49,9 +80,14 @@ export default function WebsiteManager({ organizationId, organizationName, organ
     const file = event.target.files?.[0];
     if (!file) return;
     if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 350 * 1024) { setNotice("Choose a PNG, JPG, or WebP image under 350 KB."); event.target.value = ""; return; }
-    const reader = new FileReader();
-    reader.onload = () => { if (typeof reader.result === "string") setWebsite((current) => ({ ...current, logo_data_url: reader.result as string })); };
-    reader.readAsDataURL(file);
+    try {
+      const [logoDataUrl, pwaIconDataUrl] = await Promise.all([
+        new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read this logo.")); reader.onerror = () => reject(new Error("Could not read this logo.")); reader.readAsDataURL(file); }),
+        createPwaIcon(file),
+      ]);
+      setWebsite((current) => ({ ...current, logo_data_url: logoDataUrl, pwa_icon_data_url: pwaIconDataUrl }));
+      setNotice("Logo and mobile app icon are ready. Choose Save website to publish them.");
+    } catch (cause) { setNotice(cause instanceof Error ? cause.message : "Could not prepare this logo."); }
   }
 
   function uploadHero(event: ChangeEvent<HTMLInputElement>) {
@@ -117,7 +153,7 @@ export default function WebsiteManager({ organizationId, organizationName, organ
           <label className="text-sm font-medium sm:col-span-2">Business address<textarea className={`${inputClass} min-h-20 py-3`} maxLength={300} value={website.business_address} onChange={(e) => setWebsite({ ...website, business_address: e.target.value })} placeholder="Street, city, region" /></label>
           <label className="text-sm font-medium sm:col-span-2">Map or location link<input className={inputClass} type="url" maxLength={500} value={website.location_url} onChange={(e) => setWebsite({ ...website, location_url: e.target.value })} placeholder="https://maps.google.com/..." /></label>
           <div className="grid gap-2 sm:col-span-2 sm:grid-cols-3">{([['show_address', 'Show address'], ['show_email', 'Show email'], ['show_phone', 'Show phone']] as const).map(([key, label]) => <label key={key} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-[#f5f7f4] px-3 text-xs font-medium dark:bg-white/[.04]"><input type="checkbox" className="h-4 w-4 accent-[#173c27]" checked={Boolean(website[key])} onChange={(e) => setWebsite({ ...website, [key]: e.target.checked ? 1 : 0 })} />{label} on public website</label>)}</div>
-          <div className="sm:col-span-2"><p className="text-sm font-medium">Organization logo</p><div className="mt-2 flex flex-wrap items-center gap-4">{website.logo_data_url ? <img src={website.logo_data_url} alt="Organization logo preview" className="h-16 w-16 rounded-2xl border border-black/10 object-contain p-1 dark:border-white/15" /> : <span className="grid h-16 w-16 place-items-center rounded-2xl bg-[#edf5ee] text-emerald-800 dark:bg-emerald-200/[.08] dark:text-emerald-200"><ImagePlus className="h-6 w-6" /></span>}<label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-black/10 px-3 text-xs font-semibold dark:border-white/15"><ImagePlus className="h-4 w-4" />Upload PNG, JPG or WebP<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void uploadLogo(e)} /></label>{website.logo_data_url && <button type="button" onClick={() => setWebsite({ ...website, logo_data_url: null })} className="text-xs font-semibold text-red-700 dark:text-red-300">Remove logo</button>}<span className="text-xs text-black/45 dark:text-white/45">Maximum 350 KB</span></div></div>
+          <div className="sm:col-span-2"><p className="text-sm font-medium">Organization logo</p><div className="mt-2 flex flex-wrap items-center gap-4">{website.logo_data_url ? <img src={website.logo_data_url} alt="Organization logo preview" className="h-16 w-16 rounded-2xl border border-black/10 object-contain p-1 dark:border-white/15" /> : <span className="grid h-16 w-16 place-items-center rounded-2xl bg-[#edf5ee] text-emerald-800 dark:bg-emerald-200/[.08] dark:text-emerald-200"><ImagePlus className="h-6 w-6" /></span>}<label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-black/10 px-3 text-xs font-semibold dark:border-white/15"><ImagePlus className="h-4 w-4" />Upload PNG, JPG or WebP<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => void uploadLogo(e)} /></label>{website.logo_data_url && <button type="button" onClick={() => { setWebsite({ ...website, logo_data_url: null, pwa_icon_data_url: null }); setNotice("Logo removal ready. Choose Save website to publish it."); }} className="text-xs font-semibold text-red-700 dark:text-red-300">Remove logo</button>}<span className="text-xs text-black/45 dark:text-white/45">Maximum 350 KB</span></div><p className="mt-2 text-xs text-black/45 dark:text-white/45">Save website to update the logo on your public website and installed app. A square app icon is prepared for Android and iPhone home screens.</p></div>
           <div className="sm:col-span-2"><p className="text-sm font-medium">Website cover image</p><div className="mt-2 flex flex-wrap items-center gap-4">{website.hero_image_data_url ? <img src={website.hero_image_data_url} alt="Website cover preview" className="h-24 w-40 rounded-xl border border-black/10 object-cover dark:border-white/15" /> : <span className="grid h-24 w-40 place-items-center rounded-xl bg-[#edf5ee] text-xs text-black/45 dark:bg-white/[.05] dark:text-white/45">Sector cover image</span>}<label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-black/10 px-3 text-xs font-semibold dark:border-white/15"><ImagePlus className="h-4 w-4" />Upload cover<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={uploadHero} /></label>{website.hero_image_data_url && <button type="button" onClick={() => setWebsite({ ...website, hero_image_data_url: null })} className="text-xs font-semibold text-red-700 dark:text-red-300">Use sector cover</button>}<span className="text-xs text-black/45 dark:text-white/45">Maximum 1 MB. Sector artwork appears until you add your own.</span></div></div>
           <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-[#f5f7f4] p-4 text-sm dark:bg-white/[.04] sm:col-span-2"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#173c27]" checked={Boolean(website.published)} onChange={(e) => setWebsite({ ...website, published: e.target.checked ? 1 : 0 })} /><span><strong className="block">Publish this website</strong><span className="mt-1 block text-xs leading-5 text-black/50 dark:text-white/50">Anyone with your hosted page link can view your organization’s public details.</span></span></label>
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2"><button disabled={busy || !canManage} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#173c27] px-4 text-sm font-semibold text-white disabled:opacity-50"><Save className="h-4 w-4" />{busy ? "Saving…" : "Save website"}</button>{liveSiteUrl && <a href={liveSiteUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-black/10 px-4 text-sm font-semibold dark:border-white/15"><ExternalLink className="h-4 w-4" />Open live website</a>}<span className="text-xs text-black/45 dark:text-white/45">Organization URL: {website.subdomain}.invlyra.com</span></div>

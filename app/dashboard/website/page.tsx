@@ -19,7 +19,7 @@ export default async function OrganizationWebsitePage() {
   ]);
   if (!organization) redirect("/sign-up");
   const [website, domainRows, domainCredit] = await Promise.all([
-    env.DB.prepare("SELECT title, description, contact_email, contact_phone, logo_data_url, hero_image_data_url, theme_color, business_address, location_url, show_address, show_email, show_phone, subdomain, published FROM organization_websites WHERE organization_id = ?")
+    env.DB.prepare("SELECT title, description, contact_email, contact_phone, logo_data_url, pwa_icon_data_url, hero_image_data_url, theme_color, business_address, location_url, show_address, show_email, show_phone, subdomain, published FROM organization_websites WHERE organization_id = ?")
       .bind(organization.id).first<WebsiteSettings>(),
     env.DB.prepare("SELECT id, domain, verification_token, verified_at, created_at FROM organization_domains WHERE organization_id = ? ORDER BY created_at DESC")
       .bind(organization.id).all<ManagedDomain>(),

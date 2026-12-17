@@ -2,11 +2,14 @@ export type OrganizationSite = {
   organization_id: string;
   slug: string;
   sector: string;
+  plan: string;
   title: string;
   description: string;
   contact_email: string;
   contact_phone: string;
   logo_data_url: string | null;
+  pwa_icon_data_url: string | null;
+  updated_at: number;
   hero_image_data_url: string | null;
   theme_color: string;
   business_address: string;
@@ -44,8 +47,8 @@ export async function getOrganizationSiteForHost(db: D1Database, hostname: strin
 
   if (subdomain && !subdomain.includes(".")) {
     const site = await db.prepare(
-      `SELECT o.id AS organization_id, o.slug, o.sector, w.title, w.description, w.contact_email, w.contact_phone,
-              w.logo_data_url, w.hero_image_data_url, w.theme_color, w.business_address, w.location_url,
+      `SELECT o.id AS organization_id, o.slug, o.sector, o.plan, w.title, w.description, w.contact_email, w.contact_phone,
+              w.logo_data_url, w.pwa_icon_data_url, w.updated_at, w.hero_image_data_url, w.theme_color, w.business_address, w.location_url,
               w.show_address, w.show_email, w.show_phone
        FROM organizations o INNER JOIN organization_websites w ON w.organization_id = o.id
        WHERE w.subdomain = ? AND o.suspended_at IS NULL AND w.published = 1 LIMIT 1`,
@@ -54,8 +57,8 @@ export async function getOrganizationSiteForHost(db: D1Database, hostname: strin
   }
 
   const site = await db.prepare(
-    `SELECT o.id AS organization_id, o.slug, o.sector, w.title, w.description, w.contact_email, w.contact_phone,
-            w.logo_data_url, w.hero_image_data_url, w.theme_color, w.business_address, w.location_url,
+    `SELECT o.id AS organization_id, o.slug, o.sector, o.plan, w.title, w.description, w.contact_email, w.contact_phone,
+            w.logo_data_url, w.pwa_icon_data_url, w.updated_at, w.hero_image_data_url, w.theme_color, w.business_address, w.location_url,
             w.show_address, w.show_email, w.show_phone
      FROM organization_domains d INNER JOIN organizations o ON o.id = d.organization_id
      INNER JOIN organization_websites w ON w.organization_id = o.id

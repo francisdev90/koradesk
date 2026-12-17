@@ -75,6 +75,7 @@ export const organizationWebsites = sqliteTable("organization_websites", {
   contactEmail: text("contact_email").notNull().default(""),
   contactPhone: text("contact_phone").notNull().default(""),
   logoDataUrl: text("logo_data_url"),
+  pwaIconDataUrl: text("pwa_icon_data_url"),
   heroImageDataUrl: text("hero_image_data_url"),
   businessAddress: text("business_address").notNull().default(""),
   locationUrl: text("location_url").notNull().default(""),

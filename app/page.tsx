@@ -20,6 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tenant.site.description || `${tenant.site.title} organization website`,
     manifest: `/site/${encodeURIComponent(tenant.site.slug)}/manifest.webmanifest`,
     themeColor: tenant.site.theme_color,
+    icons: {
+      icon: `/site/${encodeURIComponent(tenant.site.slug)}/icon?v=${tenant.site.updated_at}`,
+      apple: [{ url: `/site/${encodeURIComponent(tenant.site.slug)}/icon?v=${tenant.site.updated_at}`, sizes: "180x180" }],
+    },
+    appleWebApp: { capable: true, title: tenant.site.title, statusBarStyle: "default" },
   };
 }
 

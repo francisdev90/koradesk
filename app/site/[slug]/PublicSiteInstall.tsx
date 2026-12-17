@@ -42,10 +42,15 @@ export default function PublicSiteInstall({ slug, siteName, domainRoot = false }
 
   async function install() {
     if (!prompt) { setHelpOpen(true); return; }
-    await prompt.prompt();
-    const choice = await prompt.userChoice;
-    if (choice.outcome === "accepted") setInstalled(true);
-    setPrompt(null);
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice.outcome === "accepted") setInstalled(true);
+    } catch {
+      setHelpOpen(true);
+    } finally {
+      setPrompt(null);
+    }
   }
 
   return <>
