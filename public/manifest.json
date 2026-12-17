@@ -1,19 +1,19 @@
 {
-  "name": "KoraDesk",
-  "short_name": "KoraDesk",
-  "description": "Multi-Sector SaaS Platform for Nigerian Businesses",
+  "name": "Invlyra",
+  "short_name": "Invlyra",
+  "description": "Simple tools for invoices, records, and everyday operations",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#10172b",
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icons/invlyra-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/invlyra-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

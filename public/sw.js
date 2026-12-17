@@ -1,4 +1,4 @@
-const CACHE_NAME = 'koradesk-shell-v1';
+const CACHE_NAME = 'invlyra-shell-v1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.add('/')));
@@ -8,7 +8,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
-      keys.filter((key) => key.startsWith('koradesk-shell-') && key !== CACHE_NAME)
+      keys.filter((key) => key.startsWith('invlyra-shell-') && key !== CACHE_NAME)
         .map((key) => caches.delete(key)),
     )),
   );

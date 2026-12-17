@@ -2,6 +2,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Link from 'next/link';
 import HeroMotionPanel from '../components/HeroMotionPanel';
+import EstateGrowthCheckoutButton from '../components/EstateGrowthCheckoutButton';
 
 export default function PricingPage() {
   return (
@@ -11,9 +12,9 @@ export default function PricingPage() {
       <section className="premium-page-hero relative overflow-hidden px-6 pb-12 pt-32 text-white sm:pb-16">
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_.9fr] lg:gap-12">
           <div className="max-w-2xl text-center lg:text-left">
-            <span className="mb-3 block text-xs font-semibold uppercase tracking-widest text-white/55">Transparent Naira Pricing</span>
-            <h1 className="mb-4 text-4xl font-light italic tracking-tight sm:text-5xl md:text-6xl">Choose the Plan That Powers Your Growth</h1>
-            <p className="mx-auto max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 lg:mx-0">Start free, then grow into a plan that gives your team more capacity and clearer reporting. Pay monthly or save with yearly billing.</p>
+            <span className="mb-3 block text-xs font-semibold uppercase tracking-widest text-white/55">Sector-specific plans</span>
+            <h1 className="mb-4 text-4xl font-light italic tracking-tight sm:text-5xl md:text-6xl">Plans shaped around your work.</h1>
+            <p className="mx-auto max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 lg:mx-0">Estate management is the first workspace available. Other sector workspaces are in progress; their plan details will open as each sector is built.</p>
           </div>
           <HeroMotionPanel kind="pricing" />
         </div>
@@ -25,14 +26,14 @@ export default function PricingPage() {
           {/* Free Plan */}
           <div className="p-8 sm:p-10 rounded-3xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 flex flex-col justify-between">
             <div>
-              <h3 className="text-2xl font-bold mb-2">Free Starter</h3>
-              <p className="text-black/60 dark:text-white/60 mb-6">For one small team getting its records organized.</p>
+              <h3 className="text-2xl font-bold mb-2">Estate Starter</h3>
+              <p className="text-black/60 dark:text-white/60 mb-6">Estate management is open now with the core tools for a small community.</p>
               <div className="text-5xl font-bold mb-8">₦0 <span className="text-lg font-normal text-black/40 dark:text-white/40">/mo</span></div>
               <ul className="space-y-4 mb-8">
-                <li className="flex items-center gap-3"><CheckIcon /> Set up around your organization</li>
-                <li className="flex items-center gap-3"><CheckIcon /> Core records and tools for your work</li>
-                <li className="flex items-center gap-3"><CheckIcon /> Installable website on phone or computer</li>
-                <li className="flex items-center gap-3"><CheckIcon /> KoraDesk web address for your website</li>
+                <li className="flex items-center gap-3"><CheckIcon /> One estate property</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Up to 20 units and 2 managers</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Residents, visitors, charges, and maintenance log</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Installable Invlyra-branded workspace</li>
               </ul>
             </div>
             <Link href="/sign-up" className="w-full py-4 rounded-2xl border-2 border-black dark:border-white font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-center block">
@@ -46,21 +47,20 @@ export default function PricingPage() {
               Most Popular
             </div>
             <div>
-              <h3 className="text-2xl font-bold mb-2">Growth</h3>
-              <p className="text-black/60 dark:text-white/60 mb-6">For teams that need more capacity, staff access, and reporting.</p>
-              <div className="mb-2 text-5xl font-bold">₦15,000 <span className="text-lg font-normal text-black/40 dark:text-white/40">/mo</span></div>
-              <p className="mb-8 text-sm text-black/55 dark:text-white/55">Or <strong className="font-semibold text-black dark:text-white">₦150,000 billed yearly</strong> <span className="text-emerald-700 dark:text-emerald-300">· save ₦30,000</span></p>
+              <h3 className="text-2xl font-bold mb-2">Estate Growth</h3>
+              <p className="text-black/60 dark:text-white/60 mb-6">More capacity and controls for growing estates.</p>
+              <div className="mb-2 text-2xl font-semibold">₦15,000 <span className="text-sm font-normal text-black/50 dark:text-white/50">/ month</span></div>
+              <p className="mb-8 text-sm text-black/55 dark:text-white/55">Monthly is ₦15,000. An account whose first paid plan is annual pays ₦150,000 for year one and gets one .com, .app, or .site domain for that year. Annual renewal is ₦180,000. Starting monthly uses the one-time offer, so it cannot be claimed later.</p>
               <ul className="space-y-4 mb-8">
-                <li className="flex items-center gap-3"><CheckIcon /> Higher capacity for your sector</li>
-                <li className="flex items-center gap-3"><CheckIcon /> Team roles and permissions</li>
-                <li className="flex items-center gap-3"><CheckIcon /> More detailed records and reports</li>
-                <li className="flex items-center gap-3"><CheckIcon /> Website customization and export tools</li>
-                <li className="flex items-center gap-3"><CheckIcon /> Connect a custom domain (domain billed separately)</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Multiple properties, up to 100 units, and 5 managers</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Maintenance assignment and progress tracking</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Expense records and exportable reports</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Estate-specific operational controls</li>
+                <li className="flex items-center gap-3"><CheckIcon /> One eligible domain included with first annual payment</li>
+                <li className="flex items-center gap-3"><CheckIcon /> Other extensions, extra domains, and renewals are separate</li>
               </ul>
             </div>
-            <Link href="/sign-up" className="w-full py-4 rounded-2xl bg-black dark:bg-white text-white dark:text-black font-bold hover:opacity-90 transition-all shadow-lg text-center block">
-              Choose Pro Plan
-            </Link>
+            <div className="space-y-3"><EstateGrowthCheckoutButton cycle="monthly" label="Choose monthly · ₦15,000" dark /><EstateGrowthCheckoutButton cycle="yearly" label="Choose annual · ₦150,000 first year*" dark /><Link href="/sign-in?next=%2Fpricing" className="block py-2 text-center text-xs font-semibold text-black/50 underline underline-offset-4 dark:text-white/55">Sign in before checkout</Link></div>
           </div>
         </div>
 
@@ -70,15 +70,15 @@ export default function PricingPage() {
           <div className="space-y-6">
             <div className="p-6 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
               <h3 className="font-bold text-lg mb-2">How will I pay for a plan?</h3>
-              <p className="text-black/60 dark:text-white/60 text-sm">Paid plans will be processed through Paystack. Choose monthly or yearly billing and review the amount before confirming payment.</p>
+              <p className="text-black/60 dark:text-white/60 text-sm">Estate Growth is ₦15,000 monthly. Accounts that choose annual billing as their first paid plan pay ₦150,000 for year one, then ₦180,000 each annual renewal. The first-year annual offer and one .com, .app, or .site domain are available once per account. Starting monthly uses that offer. This billing rule applies across sectors as they launch.</p>
             </div>
             <div className="p-6 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
               <h3 className="font-bold text-lg mb-2">Can my customers install my website?</h3>
-              <p className="text-black/60 dark:text-white/60 text-sm">Yes. Websites built in KoraDesk are designed to be installable from supported mobile and desktop browsers, so customers can add them to their home screen.</p>
+              <p className="text-black/60 dark:text-white/60 text-sm">Yes. Websites built in Invlyra are designed to be installable from supported mobile and desktop browsers, so customers can add them to their home screen.</p>
             </div>
             <div className="p-6 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
               <h3 className="font-bold text-lg mb-2">Is a domain included in my plan?</h3>
-              <p className="text-black/60 dark:text-white/60 text-sm">A KoraDesk web address is included. Your own domain is optional, purchased inside KoraDesk, and billed separately each year at the price shown before purchase.</p>
+              <p className="text-black/60 dark:text-white/60 text-sm">Only an account's first annual plan payment includes one .com, .app, or .site domain for its first year. Monthly-first accounts and later annual renewals do not get the domain offer. Other extensions, extra domains, and renewals can be purchased separately.</p>
             </div>
           </div>
         </div>

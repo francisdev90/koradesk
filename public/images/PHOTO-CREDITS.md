@@ -1,31 +1,21 @@
-# Hero photo credits
+﻿# Image and video credits
 
-Subpage hero photos are locally cropped from distinct Pexels source images. They are not reused in the homepage carousel.
+The sector and marketing photographs in `invlyra-global/` are downloaded from Unsplash and used under the [Unsplash License](https://unsplash.com/license). Each image is locally served for reliable display and responsive cropping.
 
-- About: Ninthgrid — [Team collaboration meeting in a Lagos office](https://www.pexels.com/photo/team-collaboration-meeting-in-lagos-office-30689114/)
-- Contact: Shedrack Salami — [Dental professional attending a patient in Lagos](https://www.pexels.com/photo/a-woman-getting-her-teeth-checked-by-a-dentist-16903232/)
-- Pricing: Abdullah Muhammad — [Local market vendor in Lagos](https://www.pexels.com/photo/37199314/)
-- Estate: David Kwewum — [Apartment buildings in Abuja](https://www.pexels.com/photo/traffic-near-apartment-buildings-21221002/)
-- Pharmacy: Ninthgrid — [Healthcare professional in Lagos](https://www.pexels.com/photo/30688589/)
-- Schools: Şeyhmus Kino — [Students in a classroom](https://www.pexels.com/photo/28593054/)
+- Property management: Marlene Céline Nordvik — [High-rise apartment building](https://unsplash.com/photos/low-angle-photo-of-high-rise-apartment-building-5q1KnUjtjaM)
+- Church: Terren Hurst — [Congregation gathered in worship](https://unsplash.com/photos/people-raising-their-hands-in-front-of-stage-KU66acygwIY)
+- Hotel: Neon Wang — [Hotel reception and lobby](https://unsplash.com/photos/hotel-reception-desk-with-modern-wooden-furniture-and-seating-kfnWOD1Tbp8)
+- Restaurant: Louis Hansel — [Chef preparing food](https://unsplash.com/photos/chef-preparing-foods-0sYLBZjgTTw)
+- Pharmacy: National Cancer Institute — [Pharmacist reaching for medicine](https://unsplash.com/photos/pharmacist-reaching-for-medication-on-shelf-byGTytEGjBo)
+- Education: Quilia — [Teacher and students in a classroom](https://unsplash.com/photos/students-in-classroom-with-teacher-presenting-zFSo6bnZJTw)
+- Security: Krzysztof Hepner — [Security officer on duty](https://unsplash.com/photos/a-security-officer-walking-down-a-street-_D6rTxw4HAI)
+- Business: Lyubomyr Reverchuk — [Team collaborating around laptops](https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-with-laptops-rtD_lcsN6_U)
+- Support: Vitaly Gariev — [Support professional at work](https://unsplash.com/photos/man-in-glasses-talking-on-phone-at-desk-r82UQrlmWz0)
+- Company story: Vitaly Gariev — [Team collaborating in an office](https://unsplash.com/photos/diverse-team-collaborating-around-a-laptop-in-office-yd_RKGH_RH4)
+- About Invlyra: Annie Spratt — [Colleagues working together](https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg)
+- Pricing: Vitaly Gariev — [Business team reviewing charts](https://unsplash.com/photos/two-businessmen-discussing-charts-on-a-laptop-OZnnv0FCA6Y)
+- Domain tools: Compagnons — [Website developers at work](https://unsplash.com/photos/people-coding-at-monitors-in-workspace-Im_cQ6hQo10); Campaign Creators — [Team planning with a laptop](https://unsplash.com/photos/person-using-macbook-pro-OGOWDVLbMSc)
 
-Homepage carousel photos remain separately credited below.
+The hospitality video is provided by Pexels: Misbaa eri — [Hotel receptionist welcoming guests](https://www.pexels.com/video/friendly-hotel-receptionist-welcoming-guests-41340581/). It is loaded only when visible, when motion is allowed, and when data saver is off.
 
-- Estate & Facility: Yahaya Ahmed — [Tropical apartments in Abuja](https://www.pexels.com/photo/tropical-apartments-in-abuja-nigeria-34432716/)
-- Pharmacy & Clinic: Ninthgrid — [Customers at a Lagos pharmacy](https://www.pexels.com/photo/african-customers-shopping-in-lagos-pharmacy-30678215/)
-- Security & Fleet (desktop): Gonzalo Mendiola — [Two security guards smiling on duty](https://www.pexels.com/photo/security-officers-near-building-in-london-17649450/)
-- Security & Fleet (mobile): Jedidiah-Jordan O. — [Security officer in Abuja](https://www.pexels.com/photo/security-officer-walking-in-abuja-garden-pathway-30064284/)
-- Schools & Academies: Tosin Olowoleni — [Nigerian schoolchildren in a classroom](https://www.pexels.com/photo/group-of-nigerian-schoolchildren-in-classroom-34162709/)
-- General Business: Muhammad-Taha Ibrahim — [Shopkeeper in an Abuja grocery store](https://www.pexels.com/photo/nigerian-shopkeeper-in-local-grocery-store-30020992/)
-
-Source pages list the images as free to use under the Pexels license.
-
-Domain, Security and Business hero slides added for the sector pages:
-
-- Domain: Francis Odeyemi — [Woman working at a laptop in a Lagos office](https://unsplash.com/photos/a-woman-sitting-in-front-of-a-laptop-computer-EcaydbA6Wxg)
-- Domain: Code Ninja — [Two men using laptops in Abuja](https://unsplash.com/photos/two-men-using-laptop-computes-DThlV4dYlnE)
-- Security: Olaseni Omoare — [Two security guards at an entrance](https://www.pexels.com/photo/black-and-white-security-gate-scene-outdoors-33797919/)
-- Business: Muhammad-Taha Ibrahim — [Shopkeeper at an Abuja market stall](https://www.pexels.com/photo/local-shopkeeper-in-abuja-market-stall-30020590/)
-- Business: Ademola Adeola — [Vendor at a Lagos accessories market](https://www.pexels.com/photo/street-vendor-in-lagos-markets-displaying-accessories-36855821/)
-
-- Security: Harrun Muhammad � [Security guard managing a construction-site entrance](https://www.pexels.com/video/security-guard-at-construction-site-entrance-36601729/) (video poster frame)
+Sector hero videos and their local, watermark-free poster frames are provided by Pexels and used only on the matching sector page: MART PRODUCTION — [Apartment building](https://www.pexels.com/video/exterior-of-an-apartment-building-7317782/); A.J. Groomes — [Church worship](https://www.pexels.com/video/vibrant-worship-experience-in-modern-church-33743585/); Mikhail Nilov — [Hotel guest check-in](https://www.pexels.com/video/woman-in-a-hotel-talking-to-the-receptionist-7820472/); Taryn Elliott — [Restaurant kitchen](https://www.pexels.com/video/a-group-of-chefs-busy-working-in-the-restaurant-kitchen-3768941/); Pavel Danilyuk — [Medicine and pharmacy supplies](https://www.pexels.com/video/medicines-and-injection-on-the-table-5998400/); Tima Miroshnichenko — [Classroom](https://www.pexels.com/video/teacher-and-students-in-class-5427884/); Harrun Muhammad — [Site security](https://www.pexels.com/video/security-guard-at-construction-site-entrance-36601729/); RDNE Stock project — [Business meeting](https://www.pexels.com/video/business-people-on-a-business-team-meeting-8123967/). Pexels videos are available under the [Pexels license](https://www.pexels.com/license/).

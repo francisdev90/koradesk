@@ -12,7 +12,7 @@ export default function SignOutButton({ compact = false }: { compact?: boolean }
   async function signOut() {
     setBusy(true);
     await authClient.signOut();
-    router.replace("/sign-in");
+    router.replace("/");
     router.refresh();
   }
 

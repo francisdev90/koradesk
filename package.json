@@ -1,5 +1,5 @@
 {
-  "name": "koradesk",
+  "name": "invlyra",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,8 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply koradesk-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply koradesk-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply invlyra-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply invlyra-db --remote",
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
     "start:vinext": "vite preview",

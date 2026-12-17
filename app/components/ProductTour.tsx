@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Boxes, Check, ClipboardList, FileText, GraduationCap, Landmark, ShieldCheck, Sparkles } from 'lucide-react';
 
 const TOUR_STEPS = [
-  { label: 'Choose your sector', title: 'One home for your daily work.', body: 'Start with the kind of organization you run. KoraDesk shapes the tools around your team.', icon: Landmark, detail: 'Tools shaped around your team', tag: 'SET UP IN MINUTES', bullets: ['Pick a sector', 'Invite your team', 'Keep work in one place'] },
+  { label: 'Choose your sector', title: 'One home for your daily work.', body: 'Start with the kind of organization you run. Invlyra shapes the tools around your team.', icon: Landmark, detail: 'Tools shaped around your team', tag: 'SET UP IN MINUTES', bullets: ['Pick a sector', 'Invite your team', 'Keep work in one place'] },
   { label: 'Keep things organized', title: 'Find the details you need.', body: 'Keep useful records together, from student lists and medicine stock to visitors and work shifts.', icon: ClipboardList, detail: 'Records stay easy to find', tag: 'LESS PAPERWORK', bullets: ['Simple records', 'Updates from each team', 'Easy team handover'] },
   { label: 'Follow the money', title: 'See what has been paid.', body: 'Track fees, invoices, expenses, and outstanding balances with a clearer view of your day.', icon: FileText, detail: 'Payments at a glance', tag: 'CLEARER RECORDS', bullets: ['Track payments', 'Review expenses', 'Know what is outstanding'] },
-  { label: 'Work from anywhere', title: 'Your tools go with you.', body: 'Open KoraDesk on a phone or computer, and install it for quick access when you need it.', icon: ShieldCheck, detail: 'Ready when your team is', tag: 'MADE FOR EVERYDAY', bullets: ['Phone-friendly screens', 'Installable app', 'Tools for your sector'] },
+  { label: 'Work from anywhere', title: 'Your tools go with you.', body: 'Open Invlyra on a phone or computer, and install it for quick access when you need it.', icon: ShieldCheck, detail: 'Ready when your team is', tag: 'MADE FOR EVERYDAY', bullets: ['Phone-friendly screens', 'Installable app', 'Tools for your sector'] },
 ];
 
 const SECTOR_ICONS = [Landmark, Boxes, ShieldCheck, GraduationCap];
@@ -30,7 +30,7 @@ export default function ProductTour() {
         <div>
           <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.17em] text-[#47725e] dark:text-[#a8d8bd]"><Sparkles className="h-4 w-4" /> A quick look around</p>
           <h2 className="max-w-lg text-4xl font-normal leading-[1.06] tracking-[-.045em] sm:text-5xl">A calmer way to run the <em>busy parts</em> of your day.</h2>
-          <p className="mt-5 max-w-lg text-base leading-7 text-black/60 dark:text-white/60">KoraDesk brings everyday records and tasks into one simple system, shaped around what your organization does.</p>
+          <p className="mt-5 max-w-lg text-base leading-7 text-black/60 dark:text-white/60">Invlyra brings everyday records and tasks into one simple system, shaped around what your organization does.</p>
 
           <div className="mt-9 space-y-2" role="tablist" aria-label="Product tour chapters">
             {TOUR_STEPS.map((item, index) => (
@@ -52,7 +52,7 @@ export default function ProductTour() {
           <div className="absolute -inset-5 rounded-[2rem] bg-[#dfe6dd] blur-2xl dark:bg-[#25372d]" />
           <div className="tour-frame relative overflow-hidden rounded-[1.6rem] border border-black/10 bg-white shadow-[0_35px_90px_-35px_rgba(16,30,22,.32)] dark:border-white/10 dark:bg-[#181d1a]">
             <div className="flex items-center justify-between border-b border-black/[.06] px-5 py-4 dark:border-white/[.08]">
-              <div className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#13251c] text-white"><StepIcon className="h-4 w-4" /></span><span className="text-sm font-semibold">KoraDesk <span className="font-normal text-black/40 dark:text-white/40">/ operations</span></span></div>
+              <div className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#13251c] text-white"><StepIcon className="h-4 w-4" /></span><span className="text-sm font-semibold">Invlyra <span className="font-normal text-black/40 dark:text-white/40">/ operations</span></span></div>
               <span className="flex items-center gap-1.5 rounded-full bg-[#eaf4ed] px-2.5 py-1 text-[10px] font-semibold text-[#316449] dark:bg-[#22372a] dark:text-[#b9e1ca]"><span className="h-1.5 w-1.5 rounded-full bg-[#5d9b73]" /> All caught up</span>
             </div>
             <div key={activeStep} className="tour-screen p-5 sm:p-7">

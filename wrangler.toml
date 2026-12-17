@@ -5,6 +5,6 @@ pages_build_output_dir = ".vercel/output/static"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "koradesk-db"
-database_id = "5e727c3c-01bd-4e69-89da-e2d85feb97ef"
+  database_name = "invlyra-db"
+  database_id = "1bc4c31f-3b84-423a-9b3c-d9e8c58320ef"
 migrations_dir = "drizzle/migrations"

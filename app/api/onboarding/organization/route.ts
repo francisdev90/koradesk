@@ -1,5 +1,7 @@
 import { createAuth, sectors } from "@/lib/auth";
+import { createOrganizationForUser } from "@/lib/organization-access";
 import { getCloudflareEnv } from "@/lib/cloudflare-context";
+import { isSuperAdminEmail } from "@/lib/admin-access";
 
 export const runtime = "edge";
 
@@ -19,15 +21,18 @@ export async function POST(request: Request) {
   const organizationName = user.organizationName?.trim();
   const sector = user.sector;
 
-  if (!organizationName || !sector || !sectors.includes(sector as (typeof sectors)[number])) {
+  const superAdmin = isSuperAdminEmail(session.user.email);
+  if (!organizationName || (!superAdmin && sector !== "estate") || !sectors.includes(sector as (typeof sectors)[number])) {
     return Response.json({ error: "Your organization details are incomplete. Please contact support." }, { status: 400 });
   }
 
-  await env.DB.prepare(
-    `INSERT INTO organization_profiles (id, owner_user_id, name, sector, created_at)
-     VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(owner_user_id) DO NOTHING`,
-  ).bind(crypto.randomUUID(), session.user.id, organizationName, sector, Date.now()).run();
+  await createOrganizationForUser(env.DB, {
+    ownerUserId: session.user.id,
+    ownerEmail: session.user.email,
+    name: organizationName,
+    sector: sector as (typeof sectors)[number],
+    superAdmin,
+  });
 
   return Response.json({ success: true });
 }

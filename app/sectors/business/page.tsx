@@ -23,7 +23,7 @@ export default function BusinessSectorPage() {
           'Up to 100 product records and 2 team accounts',
           'Product and stock movement records',
           'Daily sales and expense log',
-          'Installable business website with a KoraDesk web address',
+          'Installable business website with a Invlyra web address',
         ],
         growthLimits: [
           'One branch, up to 1,000 product records and 5 team accounts',

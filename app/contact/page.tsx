@@ -1,9 +1,9 @@
-'use client';
+﻿'use client';
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import HeroMotionPanel from '../components/HeroMotionPanel';
-import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 export default function ContactPage() {
   return (
@@ -15,7 +15,7 @@ export default function ContactPage() {
           <div className="max-w-2xl text-center lg:text-left">
             <span className="mb-3 block text-xs font-semibold uppercase tracking-widest text-white/55">Get in Touch</span>
             <h1 className="mb-4 text-4xl font-light italic tracking-tight sm:text-5xl md:text-6xl">We Are Here to Help Your Business Grow</h1>
-            <p className="mx-auto max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 lg:mx-0">Reach out to our Lagos & Abuja support teams for onboarding, custom enterprise setups, or technical assistance.</p>
+            <p className="mx-auto max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 lg:mx-0">Contact our support team for onboarding, workspace setup, or technical assistance wherever you are.</p>
           </div>
           <HeroMotionPanel kind="contact" />
         </div>
@@ -35,17 +35,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-bold text-sm text-black/50 dark:text-white/50 uppercase">Email Support</div>
-                  <a href="mailto:support@koradesk.app" className="text-lg font-bold hover:underline">support@koradesk.app</a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-black dark:bg-white text-white dark:text-black rounded-2xl">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="font-bold text-sm text-black/50 dark:text-white/50 uppercase">Phone & WhatsApp</div>
-                  <a href="tel:+23480056723375" className="text-lg font-bold hover:underline">+234 800 KORADESK</a>
+                  <a href="mailto:support@invlyra.com" className="text-lg font-bold hover:underline">support@invlyra.com</a>
                 </div>
               </div>
 
@@ -54,10 +44,10 @@ export default function ContactPage() {
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-black/50 dark:text-white/50 uppercase">Nigerian Offices</div>
+                  <div className="font-bold text-sm text-black/50 dark:text-white/50 uppercase">Worldwide support</div>
                   <p className="text-base font-medium mt-1">
-                    • Lagos: Admiralty Way, Lekki Phase 1 & Victoria Island<br />
-                    • Abuja: Central Business District, Wuse 2
+                    
+                    Reach us by email from anywhere in the world.
                   </p>
                 </div>
               </div>
@@ -75,7 +65,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider mb-2 text-black/70 dark:text-white/70">Email or Phone Number</label>
-                  <input type="text" placeholder="e.g. ngozi@clinic.ng or 08030000000" className="w-full px-4 py-3 rounded-xl border border-black/20 dark:border-white/20 bg-transparent text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white" />
+                  <input type="text" placeholder="name@organization.com or your phone number" className="w-full px-4 py-3 rounded-xl border border-black/20 dark:border-white/20 bg-transparent text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider mb-2 text-black/70 dark:text-white/70">Selected Sector</label>
@@ -89,11 +79,11 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider mb-2 text-black/70 dark:text-white/70">Message</label>
-                  <textarea rows={4} placeholder="How can KoraDesk help your institution?" className="w-full px-4 py-3 rounded-xl border border-black/20 dark:border-white/20 bg-transparent text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white"></textarea>
+                  <textarea rows={4} placeholder="How can Invlyra help your institution?" className="w-full px-4 py-3 rounded-xl border border-black/20 dark:border-white/20 bg-transparent text-black dark:text-white focus:outline-none focus:border-black dark:focus:border-white"></textarea>
                 </div>
               </div>
             </div>
-            <button onClick={() => alert('Thank you! Your message has been sent to KoraDesk Support.')} className="w-full mt-8 py-4 rounded-2xl bg-black dark:bg-white text-white dark:text-black font-bold hover:opacity-90 transition-all shadow-lg">
+            <button onClick={() => alert('Thank you! Your message has been sent to Invlyra Support.')} className="w-full mt-8 py-4 rounded-2xl bg-black dark:bg-white text-white dark:text-black font-bold hover:opacity-90 transition-all shadow-lg">
               Send Message
             </button>
           </div>
@@ -104,3 +94,4 @@ export default function ContactPage() {
     </main>
   );
 }
+

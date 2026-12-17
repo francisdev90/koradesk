@@ -1,4 +1,4 @@
-import Navbar from '../components/Navbar';
+﻿import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import HeroMotionPanel from '../components/HeroMotionPanel';
 import Link from 'next/link';
@@ -14,13 +14,13 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_.9fr] lg:gap-12">
           <div className="max-w-2xl text-center lg:text-left">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/80">
-              <Sparkles className="h-3.5 w-3.5" /> About KoraDesk
+              <Sparkles className="h-3.5 w-3.5" /> About Invlyra
             </div>
             <h1 className="mb-6 text-4xl font-light italic leading-tight tracking-tight sm:text-6xl">
-              Engineered for African Excellence
+              Tools for organizations everywhere
             </h1>
             <p className="mx-auto max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 lg:mx-0">
-              KoraDesk is a multi-sector installable web platform built to empower African businesses, schools, clinics, and estates with lightning-fast modular tools and Zyctra AI intelligence.
+              Invlyra is a multi-sector workspace that helps businesses, schools, healthcare teams, and property operators keep everyday work clear and organized.
             </p>
           </div>
           <HeroMotionPanel kind="about" />
@@ -32,13 +32,13 @@ export default function AboutPage() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h2 className="text-3xl sm:text-4xl font-medium tracking-tight">
-              The Vision Behind KoraDesk
+              The Vision Behind Invlyra
             </h2>
             <p className="text-black/70 dark:text-white/70 text-base sm:text-lg leading-relaxed">
-              KoraDesk was conceptualized and engineered by <Link href="https://francisshakur.com" target="_blank" className="font-bold underline hover:text-black dark:hover:text-white">Francis Shakur</Link>, an exceptional software engineer and digital innovator. Operating independently of legacy constraints, Francis designed KoraDesk to solve real-world fragmentation in African commerce and institutional management.
+              Invlyra was conceptualized and engineered by <Link href="https://francisshakur.com" target="_blank" className="font-bold underline hover:text-black dark:hover:text-white">Francis Shakur</Link>, a software engineer and digital innovator. Invlyra is designed to bring everyday workflows and records into one clear workspace.
             </p>
             <p className="text-black/70 dark:text-white/70 text-base sm:text-lg leading-relaxed">
-              Rather than relying on bloated foreign software or complicated enterprise deployments, KoraDesk provides lightweight, installable Progressive Web Apps (PWAs) that run effortlessly on any mobile phone, tablet, or desktop computer—even on fluctuating network bandwidth.
+              Rather than relying on bloated foreign software or complicated enterprise deployments, Invlyra provides lightweight, installable Progressive Web Apps (PWAs) that run effortlessly on any mobile phone, tablet, or desktop computerâ€”even on fluctuating network bandwidth.
             </p>
             <div className="pt-4">
               <Link href="https://francisshakur.com" target="_blank" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-bold text-sm hover:opacity-90 transition-all shadow-lg">
@@ -52,8 +52,8 @@ export default function AboutPage() {
             <div className="p-6 rounded-3xl bg-gradient-to-br from-black/5 to-black/10 dark:from-white/5 dark:to-white/10 border border-black/10 dark:border-white/10 flex flex-col justify-between hover:scale-105 transition-transform duration-300">
               <Cpu className="w-8 h-8 mb-4 text-black dark:text-white" />
               <div>
-                <h3 className="font-bold text-lg mb-1">Zyctra AI Core</h3>
-                <p className="text-xs text-black/60 dark:text-white/60">Helpful business insights & chat widgets.</p>
+                <h3 className="font-bold text-lg mb-1">Connected workflows</h3>
+                <p className="text-xs text-black/60 dark:text-white/60">Useful tools shaped around your sector.</p>
               </div>
             </div>
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
               <ShieldCheck className="w-8 h-8 mb-4 text-black dark:text-white" />
               <div>
                 <h3 className="font-bold text-lg mb-1">Secure Ledger</h3>
-                <p className="text-xs text-black/60 dark:text-white/60">Encrypted records & Naira invoicing.</p>
+                <p className="text-xs text-black/60 dark:text-white/60">Private records and clear financial workflows.</p>
               </div>
             </div>
 
@@ -97,7 +97,7 @@ export default function AboutPage() {
               <div className="text-2xl font-black mb-4">01</div>
               <h3 className="text-xl font-bold mb-3">Radical Simplicity</h3>
               <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed">
-                Software should never get in the way of daily work. Every form and button on KoraDesk is crafted for intuitive, zero-training adoption.
+                Software should never get in the way of daily work. Every form and button on Invlyra is crafted for intuitive, zero-training adoption.
               </p>
             </div>
 
@@ -111,9 +111,9 @@ export default function AboutPage() {
 
             <div className="p-8 rounded-3xl bg-white dark:bg-black border border-black/10 dark:border-white/10 shadow-sm">
               <div className="text-2xl font-black mb-4">03</div>
-              <h3 className="text-xl font-bold mb-3">African Economic Growth</h3>
+              <h3 className="text-xl font-bold mb-3">Local teams, global reach</h3>
               <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed">
-                By equipping local businesses with world-class digital bookkeeping and AI assistance, we accelerate productivity across the continent.
+                By equipping organizations with practical digital tools, we help teams work clearly wherever they are.
               </p>
             </div>
           </div>
@@ -123,11 +123,11 @@ export default function AboutPage() {
       {/* CTA Section */}
       <section className="py-20 px-6 text-center">
         <div className="max-w-3xl mx-auto space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-medium tracking-tight">Ready to Experience KoraDesk?</h2>
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-tight">Ready to Experience Invlyra?</h2>
           <p className="text-black/60 dark:text-white/60 text-lg">Explore our sector solutions or choose a pricing plan today.</p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
             <Link href="/pricing" className="bg-black text-white dark:bg-white dark:text-black px-8 py-4 rounded-2xl font-bold hover:opacity-90 transition-all shadow-xl">
-              View Pricing ₦
+              View Pricing â‚¦
             </Link>
             <Link href="/contact" className="border-2 border-black dark:border-white px-8 py-4 rounded-2xl font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
               Contact Support
@@ -140,3 +140,4 @@ export default function AboutPage() {
     </main>
   );
 }
+

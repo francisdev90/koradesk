@@ -10,7 +10,7 @@ export default function SchoolsSectorPage() {
         title: 'Make school records easier to follow.',
         intro: 'Organize learner and guardian details, class lists, attendance, and term-fee records so staff spend less time searching and re-entering information.',
         benefitHeading: 'Less paper chasing for staff and families.',
-        benefitIntro: 'KoraDesk gives school teams a shared place to keep routine records current and easier to follow from term to term.',
+        benefitIntro: 'Invlyra gives school teams a shared place to keep routine records current and easier to follow from term to term.',
         features: [
           { icon: GraduationCap, title: 'Find learner details quickly', description: 'Maintain learner profiles, guardian contacts, and class placement in an organized school directory.' },
           { icon: CalendarCheck, title: 'Record attendance each day', description: 'Mark class attendance and review records by learner, class, or date.' },
@@ -23,7 +23,7 @@ export default function SchoolsSectorPage() {
           'Up to 50 learners and 2 staff accounts',
           'Learner, guardian, and class directory',
           'Attendance and term-fee status records',
-          'Installable school website with a KoraDesk web address',
+          'Installable school website with a Invlyra web address',
         ],
         growthLimits: [
           'One campus, up to 500 learners and 10 staff accounts',

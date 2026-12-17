@@ -10,17 +10,16 @@ export default function LegalPage({ title, description, sections }: { title: str
       <Navbar />
       <section className="premium-page-hero px-6 pb-14 pt-32 text-white sm:pb-20">
         <div className="mx-auto max-w-5xl">
-          <Link href="/" className="text-xs font-medium text-white/55 transition hover:text-white">KoraDesk home</Link>
+          <Link href="/" className="text-xs font-medium text-white/55 transition hover:text-white">Invlyra home</Link>
           <p className="mt-8 text-xs font-semibold uppercase tracking-[.18em] text-emerald-200/80">Legal information</p>
           <h1 className="mt-3 text-4xl font-light italic tracking-tight sm:text-6xl">{title}</h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-white/65">{description}</p>
-          <p className="mt-7 inline-flex rounded-full border border-amber-200/20 bg-amber-100/10 px-4 py-2 text-xs leading-5 text-amber-100/80">Preview draft · business and contact details must be confirmed before public launch.</p>
         </div>
       </section>
 
       <div className="mx-auto grid max-w-5xl gap-10 px-6 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_220px]">
         <article className="min-w-0">
-          <p className="mb-8 text-xs text-black/40 dark:text-white/40">Draft updated 11 December 2026</p>
+          <p className="mb-8 text-xs text-black/40 dark:text-white/40">Updated 12 December 2026</p>
           <div className="space-y-9">
             {sections.map((section, index) => (
               <section key={section.heading} id={`section-${index + 1}`} className="scroll-mt-24">
@@ -31,7 +30,7 @@ export default function LegalPage({ title, description, sections }: { title: str
             ))}
           </div>
           <div className="mt-12 rounded-2xl border border-black/10 bg-black/[.025] p-5 text-sm leading-6 text-black/60 dark:border-white/10 dark:bg-white/[.035] dark:text-white/60">
-          The operator’s contact details are still being prepared and must be added before public launch.
+            For questions about these policies or your account, contact the Invlyra team through the Contact page.
           </div>
         </article>
 
@@ -42,7 +41,6 @@ export default function LegalPage({ title, description, sections }: { title: str
             <PolicyLink href="/privacy" label="Privacy notice" />
             <PolicyLink href="/cookies" label="Cookie notice" />
           </nav>
-          <p className="mt-5 border-t border-black/[.07] pt-4 text-xs leading-5 text-black/40 dark:border-white/[.08] dark:text-white/40">These draft pages explain the current platform direction. Review the details before accepting customers.</p>
         </aside>
       </div>
       <Footer />

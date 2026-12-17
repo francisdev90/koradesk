@@ -6,7 +6,7 @@ export default function ServiceWorkerRegister() {
   useEffect(() => {
     if ('serviceWorker' in navigator && window.isSecureContext) {
       void navigator.serviceWorker.register('/sw.js').catch((error: unknown) => {
-        console.error('KoraDesk app setup could not finish.', error);
+        console.error('Invlyra app setup could not finish.', error);
       });
     }
   }, []);

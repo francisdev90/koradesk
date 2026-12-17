@@ -5,6 +5,7 @@ export default defineConfig({
     name: "koradesk-preview",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-11",
+    domains: ["invlyra.com", "www.invlyra.com"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
@@ -12,13 +13,13 @@ export default defineConfig({
     },
     env: {
       DB: bindings.d1({
-        id: "5e727c3c-01bd-4e69-89da-e2d85feb97ef",
-        name: "koradesk-db",
+        id: "1bc4c31f-3b84-423a-9b3c-d9e8c58320ef",
+        name: "invlyra-db",
       }),
-      ACCOUNT_MODE: bindings.text("preview"),
-      AUTH_SECRET: bindings.secret("AUTH_SECRET"),
-      BETTER_AUTH_URL: bindings.text("https://koradesk-preview.koradesk.workers.dev"),
-      TURNSTILE_SECRET_KEY: bindings.secret("TURNSTILE_SECRET_KEY"),
+      AUTH_SECRET: bindings.secret(),
+      TURNSTILE_SECRET_KEY: bindings.secret(),
+      TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAGsMuXTu-biIMSjB"),
+      BETTER_AUTH_URL: bindings.text("https://invlyra.com"),
       ASSETS: bindings.assets(),
     },
   }),

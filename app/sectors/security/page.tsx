@@ -23,7 +23,7 @@ export default function SecuritySectorPage() {
           'Up to 10 guard records and 2 supervisor accounts',
           'Duty roster and shift log',
           'Incident and vehicle records',
-          'Installable company website with a KoraDesk web address',
+          'Installable company website with a Invlyra web address',
         ],
         growthLimits: [
           'Up to 5 sites, 100 guard records, and 10 supervisor accounts',

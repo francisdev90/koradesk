@@ -1,55 +1,31 @@
 import { betterAuth } from "better-auth";
-import { captcha } from "better-auth/plugins";
-import { sendVerificationEmail, sendWelcomeEmail } from "./email";
+import { createOrganizationForUser } from "./organization-access";
+import { isSuperAdminEmail } from "./admin-access";
+import { sectors } from "./sectors";
 
-export const sectors = ["estate", "pharmacy", "security", "schools", "business"] as const;
-export type Sector = (typeof sectors)[number];
+export { sectors } from "./sectors";
+export type { Sector } from "./sectors";
 
-export function createAuth(env: CloudflareEnv) {
-  const previewMode = env.ACCOUNT_MODE === "preview";
+export function createAuth(env: CloudflareEnv, requestBaseUrl?: string) {
   const secret = env.AUTH_SECRET ||
     (process.env.NODE_ENV === "development"
-      ? "koradesk-local-development-secret-change-before-deploy"
+      ? "invlyra-local-development-secret-change-before-deploy"
       : undefined);
 
   if (!secret || secret.length < 32) {
     throw new Error("Set AUTH_SECRET to a private value of at least 32 characters.");
   }
 
-  const turnstileSecret = env.TURNSTILE_SECRET_KEY ||
-    (process.env.NODE_ENV === "development" || previewMode ? "1x0000000000000000000000000000000AA" : undefined);
-  if (!turnstileSecret) {
-    throw new Error("Set TURNSTILE_SECRET_KEY before enabling sign-in and sign-up.");
-  }
-  if (process.env.NODE_ENV === "production" && !previewMode && (!env.RESEND_API_KEY || !env.EMAIL_FROM)) {
-    throw new Error("Set RESEND_API_KEY and EMAIL_FROM before enabling production accounts.");
-  }
-
   return betterAuth({
-    appName: "KoraDesk",
-    baseURL: env.BETTER_AUTH_URL || process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+    appName: "Invlyra",
+    baseURL: requestBaseUrl || env.BETTER_AUTH_URL || process.env.BETTER_AUTH_URL || "http://localhost:3000",
     secret,
     database: env.DB,
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: !previewMode,
+      requireEmailVerification: false,
       minPasswordLength: 10,
       maxPasswordLength: 128,
-    },
-    emailVerification: {
-      sendOnSignUp: !previewMode,
-      sendOnSignIn: !previewMode,
-      autoSignInAfterVerification: true,
-      expiresIn: 60 * 60,
-      sendVerificationEmail: async ({ user, url }) => {
-        await sendVerificationEmail(env, user.email, user.name, url);
-      },
-      afterEmailVerification: async (user) => {
-        const profile = await env.DB.prepare(
-          "SELECT name FROM organization_profiles WHERE owner_user_id = ? LIMIT 1",
-        ).bind(user.id).first<{ name: string }>();
-        await sendWelcomeEmail(env, user.email, user.name, profile?.name || "your organization");
-      },
     },
     user: {
       additionalFields: {
@@ -61,23 +37,45 @@ export function createAuth(env: CloudflareEnv) {
       user: {
         create: {
           after: async (user) => {
-            const organization = user as typeof user & { organizationName?: string; sector?: string };
-            if (!organization.organizationName || !organization.sector) return;
-            await env.DB.prepare(
-              `INSERT INTO organization_profiles (id, owner_user_id, name, sector, created_at)
-               VALUES (?, ?, ?, ?, ?)
-               ON CONFLICT(owner_user_id) DO NOTHING`,
-            ).bind(crypto.randomUUID(), user.id, organization.organizationName, organization.sector, Date.now()).run();
+            const account = user as typeof user & { organizationName?: string; sector?: string };
+            if (!account.organizationName || !account.sector || !sectors.includes(account.sector as (typeof sectors)[number])) return;
+
+            const invitations = await env.DB.prepare(
+              `SELECT i.id, i.organization_id, i.role
+               FROM organization_invitations i
+               INNER JOIN organizations o ON o.id = i.organization_id
+               WHERE lower(i.email) = lower(?) AND o.name = ? AND o.sector = ? AND o.suspended_at IS NULL
+                 AND i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > ?
+               LIMIT 2`,
+            ).bind(user.email, account.organizationName, account.sector, Date.now()).all<{ id: string; organization_id: string; role: "admin" | "member" }>();
+
+            if (invitations.results.length === 1) {
+              const invitation = invitations.results[0];
+              const now = Date.now();
+              await env.DB.batch([
+                env.DB.prepare(
+                  `INSERT INTO memberships (user_id, organization_id, role, created_at)
+                   VALUES (?, ?, ?, ?) ON CONFLICT(user_id, organization_id) DO NOTHING`,
+                ).bind(user.id, invitation.organization_id, invitation.role, now),
+                env.DB.prepare(
+                  `UPDATE organization_invitations SET accepted_at = ?
+                   WHERE id = ? AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ?`,
+                ).bind(now, invitation.id, now),
+              ]);
+              return;
+            }
+
+            await createOrganizationForUser(env.DB, {
+              ownerUserId: user.id,
+              ownerEmail: user.email,
+              name: account.organizationName,
+              sector: account.sector as (typeof sectors)[number],
+              superAdmin: isSuperAdminEmail(user.email),
+            });
           },
         },
       },
     },
-    plugins: [captcha({ provider: "cloudflare-turnstile", secretKey: turnstileSecret })],
-    trustedOrigins: [
-      "http://localhost:3000",
-      "https://koradesk-preview.koradesk.workers.dev",
-      env.BETTER_AUTH_URL,
-      process.env.NEXT_PUBLIC_APP_URL || "https://koradesk.app",
-    ].filter((origin): origin is string => Boolean(origin)),
+    trustedOrigins: ["http://localhost:3000", "https://www.invlyra.com", env.BETTER_AUTH_URL, requestBaseUrl].filter((origin): origin is string => Boolean(origin)),
   });
 }

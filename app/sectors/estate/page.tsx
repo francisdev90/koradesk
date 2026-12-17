@@ -1,8 +1,9 @@
-import Navbar from '../../components/Navbar';
+﻿import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
-import HeroMotionPanel from '../../components/HeroMotionPanel';
+import SectorHeroVideo from '../../components/SectorHeroVideo';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import EstateGrowthCheckoutButton from '../../components/EstateGrowthCheckoutButton';
 import {
   ArrowRight,
   Building2,
@@ -38,18 +39,19 @@ const estateTools = [
 ];
 
 const freeFeatures = [
-  'One estate account',
+  'One property',
   'Up to 20 units and 2 manager accounts',
   'Resident and unit directory',
-  'Visitor and maintenance logs',
-  'Installable KoraDesk website with a KoraDesk web address',
+  'Visitor logs, gate passes, and basic service charge tracking',
+  'Basic maintenance request log',
+  'Installable, branded Invlyra website with an Invlyra subdomain',
 ];
 
 const growthFeatures = [
-  'One estate, up to 100 units and 5 manager accounts',
-  'Service charge and expense records',
-  'Maintenance assignment and progress tracking',
-  'Exportable reports and staff permissions',
+  'Multiple properties, up to 100 units and 5 manager accounts',
+  'Expanded charge types, overdue views, and expense records',
+  'Assigned maintenance with status tracking and notices',
+  'Searchable visitor history, reports, exports, and staff roles',
   'Custom domain connection available as a separate annual purchase',
 ];
 
@@ -58,37 +60,7 @@ export default function EstateSectorPage() {
     <main className="min-h-screen bg-white text-black dark:bg-black dark:text-white">
       <Navbar />
 
-      <section className="relative overflow-hidden bg-[#08100b] px-6 pb-16 pt-32 text-white sm:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_40%,rgba(69,128,91,.3),transparent_45%)]" />
-        <div className="absolute right-6 top-1/2 z-10 hidden w-[min(34vw,430px)] -translate-y-1/2 xl:block">
-          <HeroMotionPanel kind="estate" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-6xl xl:mx-0">
-          <div className="max-w-2xl xl:max-w-[calc(100%-460px)]">
-            <span className="mb-5 inline-flex rounded-full border border-white/15 bg-white/[.07] px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-white/70">
-              KoraDesk for estates
-            </span>
-            <h1 className="text-4xl font-light italic tracking-tight sm:text-6xl">
-              A calmer way to run your estate.
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-              Keep resident details, visitor check-ins, maintenance requests, and service charge records together for the management team.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 font-semibold text-black transition hover:bg-white/90">
-                Start free <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="#estate-plans" className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/25 bg-white/[.07] px-6 py-3 font-medium text-white transition hover:bg-white/[.13]">
-                Compare plans
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="relative z-10 mx-auto mt-10 max-w-6xl xl:hidden">
-          <HeroMotionPanel kind="estate" />
-        </div>
-      </section>
-
+      <SectorHeroVideo kind="estate" category="estates" title="A calmer way to run your estate." intro="Keep resident details, visitor check-ins, maintenance requests, and service charge records together for the management team." plansHref="#estate-plans" />
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <div className="mb-10 max-w-2xl sm:mb-14">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[.18em] text-emerald-700 dark:text-emerald-300">A clearer view of daily operations</p>
@@ -123,7 +95,7 @@ export default function EstateSectorPage() {
                 <span className="text-xs font-semibold uppercase tracking-[.16em] text-black/45 dark:text-white/45">Free</span>
                 <h3 className="mt-3 text-2xl font-semibold">Estate Starter</h3>
                 <p className="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">For a small community that wants to move beyond scattered notes and spreadsheets.</p>
-                <p className="mt-6 text-4xl font-light">₦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
+                <p className="mt-6 text-4xl font-light">â‚¦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
                 <ul className="mt-7 space-y-3">
                   {freeFeatures.map((feature) => <PlanFeature key={feature}>{feature}</PlanFeature>)}
                 </ul>
@@ -140,24 +112,22 @@ export default function EstateSectorPage() {
                   <span className="rounded-full bg-[#d9efde] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#193b22]">For growing estates</span>
                 </div>
                 <h3 className="mt-3 text-2xl font-semibold">Estate Growth</h3>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-white/65">For communities with a larger team and more operations to coordinate.</p>
-                <p className="mt-6 text-4xl font-light">₦15,000 <span className="text-base text-white/50">/ month</span></p>
-                <p className="mt-2 text-sm text-white/65">Or <strong className="font-semibold text-white">₦150,000 billed yearly</strong> <span className="text-[#bce4c5]">· save ₦30,000</span></p>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-white/65">For growing estates coordinating more properties, people, and operations.</p>
+                <p className="mt-6 text-xl font-medium">₦15,000 / month</p>
+                <p className="mt-2 text-sm text-white/65">Monthly is ₦15,000. An account choosing annual billing as its first paid plan pays ₦150,000 for year one, then ₦180,000 yearly. Starting monthly uses the one-time annual offer.</p>
                 <ul className="mt-7 space-y-3">
                   {growthFeatures.map((feature) => <PlanFeature key={feature} dark>{feature}</PlanFeature>)}
                 </ul>
               </div>
-              <Link href="/contact" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-[#142319] transition hover:bg-white/90">
-                Talk to us about Growth
-              </Link>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2"><EstateGrowthCheckoutButton cycle="monthly" label="Choose monthly" dark /><EstateGrowthCheckoutButton cycle="yearly" label="Choose yearly" dark /></div>
             </article>
           </div>
 
           <div className="mx-auto mt-5 flex max-w-5xl items-start gap-3 rounded-2xl border border-black/10 bg-white/70 p-5 text-sm leading-6 text-black/60 dark:border-white/10 dark:bg-white/[.04] dark:text-white/60">
             <Globe2 className="mt-1 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
-            <p><strong className="font-semibold text-black dark:text-white">Your own domain is optional and billed separately each year.</strong> Search for and buy an available domain inside KoraDesk, then connect it to your estate website from the same account. The domain’s yearly price and renewal date will be shown before purchase.</p>
+            <p><strong className="font-semibold text-black dark:text-white">Annual domain offer.</strong> Only an account's first paid plan, if annual, includes one .com, .app, or .site domain for its first year. Monthly-first accounts do not become eligible later. Other extensions, extra domains, and renewals are separate purchases.</p>
           </div>
-          <p className="mx-auto mt-4 max-w-5xl text-center text-xs leading-5 text-black/45 dark:text-white/40">The unit and account limits above are our recommended starting point for these plans. We can adjust them as we validate real estate needs and operating costs.</p>
+          <p className="mx-auto mt-4 max-w-5xl text-center text-xs leading-5 text-black/45 dark:text-white/40">Free: 1 property, 20 units, and 2 managers. Growth: multiple properties, 100 units, and 5 managers. Checkout requires an owner or admin sign-in.</p>
         </div>
       </section>
 

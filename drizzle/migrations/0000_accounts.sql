@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS "user" (
   emailVerified INTEGER NOT NULL DEFAULT 0,
   image TEXT,
   organizationName TEXT NOT NULL,
-  sector TEXT NOT NULL CHECK (sector IN ('estate', 'pharmacy', 'security', 'schools', 'business')),
+  sector TEXT NOT NULL CHECK (sector IN ('estate', 'church', 'hotel', 'restaurant', 'pharmacy', 'security', 'schools', 'business')),
   createdAt INTEGER NOT NULL,
   updatedAt INTEGER NOT NULL
 );
@@ -53,6 +53,6 @@ CREATE TABLE IF NOT EXISTS organization_profiles (
   id TEXT PRIMARY KEY NOT NULL,
   owner_user_id TEXT NOT NULL UNIQUE REFERENCES "user"(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
-  sector TEXT NOT NULL CHECK (sector IN ('estate', 'pharmacy', 'security', 'schools', 'business')),
+  sector TEXT NOT NULL CHECK (sector IN ('estate', 'church', 'hotel', 'restaurant', 'pharmacy', 'security', 'schools', 'business')),
   created_at INTEGER NOT NULL
 );

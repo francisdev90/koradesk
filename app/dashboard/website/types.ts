@@ -1,0 +1,2 @@
+export type WebsiteSettings = { title: string; description: string; contact_email: string; contact_phone: string; logo_data_url: string | null; hero_image_data_url: string | null; theme_color: string; business_address: string; location_url: string; show_address: number; show_email: number; show_phone: number; subdomain: string; published: number };
+export type ManagedDomain = { id: string; domain: string; verification_token: string; verified_at: number | null; created_at: number };

@@ -1,6 +1,6 @@
-import Navbar from './Navbar';
+﻿import Navbar from './Navbar';
 import Footer from './Footer';
-import HeroMotionPanel from './HeroMotionPanel';
+import SectorHeroVideo from './SectorHeroVideo';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
@@ -9,14 +9,17 @@ import { ArrowRight, CheckCircle2, Globe2 } from 'lucide-react';
 type Feature = { icon: LucideIcon; title: string; description: string };
 
 const SECTOR_COPY = {
-  pharmacy: { benefitKicker: 'Medicine stock & dispensing', plansKicker: 'Plans for pharmacy teams', closingLine: 'Start tracking medicine stock, expiry dates, and sales on the free plan.' },
-  security: { benefitKicker: 'Duty rosters & site cover', plansKicker: 'Plans for guarding teams', closingLine: 'Try guard rosters and incident logs with the free plan.' },
-  schools: { benefitKicker: 'Learners, classes & fees', plansKicker: 'Plans for schools and academies', closingLine: 'Begin organizing learner records and attendance for free.' },
-  business: { benefitKicker: 'Stock, sales & suppliers', plansKicker: 'Plans for shops and services', closingLine: 'Start recording products, sales, and costs on the free plan.' },
+  church: { benefitKicker: 'Members, attendance & ministry', plansKicker: 'Church workspace · in progress', closingLine: 'The Church workspace is in progress. Estate is available now.' },
+  hotel: { benefitKicker: 'Rooms, guests & service', plansKicker: 'Hotel workspace · in progress', closingLine: 'The Hotel workspace is in progress. Estate is available now.' },
+  restaurant: { benefitKicker: 'Menu, orders & stock', plansKicker: 'Restaurant workspace · in progress', closingLine: 'The Restaurant workspace is in progress. Estate is available now.' },
+  pharmacy: { benefitKicker: 'Medicine stock & dispensing', plansKicker: 'Pharmacy workspace · in progress', closingLine: 'The Pharmacy workspace is in progress. Estate is available now.' },
+  security: { benefitKicker: 'Duty rosters & site cover', plansKicker: 'Security workspace · in progress', closingLine: 'The Security workspace is in progress. Estate is available now.' },
+  schools: { benefitKicker: 'Learners, classes & fees', plansKicker: 'Schools workspace · in progress', closingLine: 'The Schools workspace is in progress. Estate is available now.' },
+  business: { benefitKicker: 'Stock, sales & suppliers', plansKicker: 'Business workspace · in progress', closingLine: 'The Business workspace is in progress. Estate is available now.' },
 };
 
 export type SectorLandingConfig = {
-  kind: 'pharmacy' | 'security' | 'schools' | 'business';
+  kind: 'church' | 'hotel' | 'restaurant' | 'pharmacy' | 'security' | 'schools' | 'business';
   category: string;
   title: string;
   intro: string;
@@ -35,32 +38,7 @@ export default function SectorLandingPage({ sector }: { sector: SectorLandingCon
     <main className="min-h-screen bg-white text-black dark:bg-black dark:text-white">
       <Navbar />
 
-      <section className="relative overflow-hidden bg-[#08100b] px-6 pb-16 pt-32 text-white sm:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_40%,rgba(69,128,91,.3),transparent_45%)]" />
-        <div className="absolute right-6 top-1/2 z-10 hidden w-[min(34vw,430px)] -translate-y-1/2 xl:block">
-          <HeroMotionPanel kind={sector.kind} />
-        </div>
-        <div className="relative z-10 mx-auto max-w-6xl xl:mx-0">
-          <div className="max-w-2xl xl:max-w-[calc(100%-460px)]">
-            <span className="mb-5 inline-flex rounded-full border border-white/15 bg-white/[.07] px-4 py-2 text-xs font-semibold uppercase tracking-[.18em] text-white/70">
-              KoraDesk for {sector.category}
-            </span>
-            <h1 className="text-4xl font-light italic tracking-tight sm:text-6xl">{sector.title}</h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{sector.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/sign-up" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 font-semibold text-black transition hover:bg-white/90">
-                Start free <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="#plans" className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-white/25 bg-white/[.07] px-6 py-3 font-medium text-white transition hover:bg-white/[.13]">
-                Compare plans
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="relative z-10 mx-auto mt-10 max-w-6xl xl:hidden">
-          <HeroMotionPanel kind={sector.kind} />
-        </div>
-      </section>
+      <SectorHeroVideo kind={sector.kind} category={sector.category} title={sector.title} intro={sector.intro} comingSoon />
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <div className="mb-10 max-w-2xl sm:mb-14">
@@ -70,7 +48,7 @@ export default function SectorLandingPage({ sector }: { sector: SectorLandingCon
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {sector.features.map(({ icon: Icon, title, description }, index) => (
-            <article key={title} className="rounded-3xl border border-black/10 bg-black/[.02] p-6 dark:border-white/10 dark:bg-white/[.03] sm:p-8">
+            <article key={title} className="rounded-3xl border border-black/10 bg-black/[.02] p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 dark:border-white/10 dark:bg-white/[.03] dark:hover:shadow-black/20 sm:p-8">
               <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e5f2e8] text-[#234f30] dark:bg-[#193121] dark:text-[#bce4c5]">
                 <Icon className="h-5 w-5" />
               </div>
@@ -86,41 +64,41 @@ export default function SectorLandingPage({ sector }: { sector: SectorLandingCon
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[.18em] text-emerald-700 dark:text-emerald-300">{copy.plansKicker}</p>
-            <h2 className="text-3xl font-light tracking-tight sm:text-5xl">Start free. Add room as you grow.</h2>
-            <p className="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{sector.freeAudience} Begin with core tools, then add capacity as your operation grows.</p>
+            <h2 className="text-3xl font-light tracking-tight sm:text-5xl">This workspace is in progress.</h2>
+            <p className="mt-4 text-base leading-7 text-black/60 dark:text-white/60">{sector.freeAudience} These features are a preview; signup and plan activation are not open yet.</p>
           </div>
 
           <div className="mx-auto grid max-w-5xl gap-5 lg:grid-cols-2">
             <article className="flex flex-col rounded-3xl border border-black/10 bg-white p-7 dark:border-white/10 dark:bg-black sm:p-9">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[.16em] text-black/45 dark:text-white/45">Free</span>
+                <span className="text-xs font-semibold uppercase tracking-[.16em] text-black/45 dark:text-white/45">Planned free plan</span>
                 <h3 className="mt-3 text-2xl font-semibold">Starter</h3>
                 <p className="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">Get the essentials organized without a monthly subscription.</p>
-                <p className="mt-6 text-4xl font-light">₦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
+                <p className="mt-6 text-4xl font-light">â‚¦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
                 <ul className="mt-7 space-y-3">{sector.freeLimits.map((item) => <PlanFeature key={item}>{item}</PlanFeature>)}</ul>
               </div>
-              <Link href="/sign-up" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-2xl border border-black/15 px-5 py-3 text-sm font-semibold transition hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black">Get started free</Link>
+              <span className="mt-8 inline-flex min-h-12 items-center justify-center rounded-2xl border border-black/10 px-5 py-3 text-sm font-semibold text-black/40 dark:border-white/10 dark:text-white/40">Opens when this sector launches</span>
             </article>
 
             <article className="flex flex-col rounded-3xl border border-[#244c30] bg-[#112017] p-7 text-white shadow-xl shadow-black/10 sm:p-9">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs font-semibold uppercase tracking-[.16em] text-white/55">Paid plan</span>
+                  <span className="text-xs font-semibold uppercase tracking-[.16em] text-white/55">Planned paid plan</span>
                   <span className="rounded-full bg-[#d9efde] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#193b22]">More capacity</span>
                 </div>
                 <h3 className="mt-3 text-2xl font-semibold">Growth</h3>
                 <p className="mt-2 max-w-sm text-sm leading-6 text-white/65">For teams that need more capacity, clearer oversight, and better reporting.</p>
-                <p className="mt-6 text-4xl font-light">₦15,000 <span className="text-base text-white/50">/ month</span></p>
-                <p className="mt-2 text-sm text-white/65">Or <strong className="font-semibold text-white">₦150,000 billed yearly</strong> <span className="text-[#bce4c5]">· save ₦30,000</span></p>
+                <p className="mt-6 text-xl font-medium">Sector-specific pricing</p>
+                <p className="mt-2 text-sm text-white/65">Benefits and prices are set separately for this sector.</p>
                 <ul className="mt-7 space-y-3">{sector.growthLimits.map((item) => <PlanFeature key={item} dark>{item}</PlanFeature>)}</ul>
               </div>
-              <Link href="/contact" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-[#142319] transition hover:bg-white/90">Ask about Growth</Link>
+              <span className="mt-8 inline-flex min-h-12 items-center justify-center rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold text-white/55">Plan details coming soon</span>
             </article>
           </div>
 
           <div className="mx-auto mt-5 flex max-w-5xl items-start gap-3 rounded-2xl border border-black/10 bg-white/70 p-5 text-sm leading-6 text-black/60 dark:border-white/10 dark:bg-white/[.04] dark:text-white/60">
             <Globe2 className="mt-1 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
-            <p><strong className="font-semibold text-black dark:text-white">A custom domain is optional and purchased separately each year.</strong> Choose and connect an available domain inside KoraDesk; its price and renewal date will be clear before purchase.</p>
+            <p><strong className="font-semibold text-black dark:text-white">Domains are a separate service.</strong> Connect, buy, or transfer a domain through Invlyra. Domain purchase, renewals, and the annual-plan domain offer are separate from this sector's subscription.</p>
           </div>
           <p className="mx-auto mt-4 max-w-5xl text-center text-xs leading-5 text-black/45 dark:text-white/40">These recommended capacity limits help us keep the free plan useful and the paid plan predictable. We can refine them as we build and validate each workflow.</p>
         </div>
@@ -132,9 +110,7 @@ export default function SectorLandingPage({ sector }: { sector: SectorLandingCon
             <h2 className="text-3xl font-light italic tracking-tight sm:text-4xl">{sector.cta}</h2>
             <p className="mt-3 text-sm leading-6 text-white/60">{copy.closingLine}</p>
           </div>
-          <Link href="/sign-up" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/90">
-            Get started <ArrowRight className="h-4 w-4" />
-          </Link>
+          <Link href="/sectors/estate" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/90">Explore Estate <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

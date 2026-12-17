@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AccountAccessForm from "../components/AccountAccessForm";
 
-export const metadata: Metadata = { title: "Sign in | KoraDesk" };
+export const metadata: Metadata = { title: "Sign in | Invlyra" };
 
 export default function SignInPage() {
   return (

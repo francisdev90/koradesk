@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invlyra | Multi-Sector Product Blueprint</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1b2a20; font: 10.5pt/1.48 "Segoe UI", Arial, sans-serif; }
+.page { width: 8.5in; height: 11in; padding: .72in .78in; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.cover { background: #10261a; color: #f5faf5; padding: .9in; }
+.cover:after { content:""; position:absolute; width:4.5in; height:4.5in; border:1px solid #5f9b70; border-radius:50%; right:-1.7in; bottom:-1.5in; box-shadow:0 0 0 .55in #163523,0 0 0 1.1in #13301f; opacity:.65; }
+.brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; color:#fff; }
+.mark { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:#d8f0df; color:#143520; font-size:23px; font-weight:800; }
+.eyebrow { margin-top:1.75in; text-transform:uppercase; letter-spacing:.2em; font-size:9pt; color:#a9d8b7; font-weight:700; }
+h1 { font-size:35pt; line-height:1.08; letter-spacing:-.04em; margin:14px 0 20px; max-width:6.4in; }
+.cover .sub { font-size:15pt; line-height:1.5; color:#d1e0d5; max-width:5.8in; }
+.cover .foot { position:absolute; bottom:.72in; color:#bed0c2; font-size:9pt; z-index:2; }
+h2 { font-size:21pt; line-height:1.15; letter-spacing:-.025em; color:#153b25; margin:5px 0 12px; }
+h3 { color:#235a37; font-size:12pt; margin:17px 0 5px; }
+p { margin:5px 0 9px; }
+.kicker { color:#548364; text-transform:uppercase; letter-spacing:.15em; font-size:8pt; font-weight:700; margin-bottom:7px; }
+.lead { color:#496151; font-size:12pt; line-height:1.55; margin-bottom:18px; }
+.callout { background:#edf5ee; border-left:4px solid #327549; padding:12px 15px; margin:12px 0; border-radius:0 8px 8px 0; }
+.callout strong { color:#1b4b2d; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:12px 0; }
+.card { border:1px solid #dce7dd; border-radius:10px; padding:12px 14px; background:#fbfdfb; }
+.card h3 { margin:0 0 5px; }
+.tag { color:#34704a; font-size:8pt; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+ul { padding-left:19px; margin:5px 0 9px; }
+li { margin:3px 0; }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:9.4pt; }
+th { text-align:left; color:#fff; background:#1d4a2d; padding:8px 9px; }
+td { vertical-align:top; border-bottom:1px solid #dfe8e0; padding:8px 9px; }
+tr:nth-child(even) td { background:#f4f8f4; }
+.small { color:#586b5d; font-size:8.8pt; }
+.pill { display:inline-block; background:#e5f2e8; color:#27623b; border-radius:20px; padding:3px 8px; font-size:8pt; font-weight:700; }
+.footer { position:absolute; bottom:.36in; left:.78in; right:.78in; display:flex; justify-content:space-between; color:#809084; font-size:8pt; border-top:1px solid #e1e9e2; padding-top:7px; }
+.cover .footer { display:none; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="brand"><div class="mark">I</div><span>INVLYRA</span></div>
+  <div class="eyebrow">Product blueprint · Version 3 · December 2026</div>
+  <h1>One platform.<br>Workspaces for every sector.</h1>
+  <p class="sub">A product and plan reference for Invlyra’s organization workspaces, sector roadmap, and separate domain service.</p>
+  <div class="foot">Internal product plan · Confirmed decisions and proposed sector features are labeled throughout.</div>
+</section>
+
+<section class="page">
+  <div class="kicker">01 · Product structure</div><h2>One organization, one tailored workspace</h2>
+  <p class="lead">Invlyra serves organizations through sector-specific workspaces. Each organization gets records, workflows, and team tools that fit its sector.</p>
+  <div class="callout"><strong>Build order:</strong> Estate management is the only sector currently open for new organization signups. Church, hotel, restaurant, pharmacy, schools, security, and general business are marked in progress/coming soon and stay unavailable for signup until their workflows are built.</div>
+  <div class="callout"><strong>Shared billing rule across sectors:</strong> Each sector keeps its own features and limits, while account-level billing follows the same prices: ₦15,000 monthly; ₦150,000 for the account's one-time first-year annual offer; then ₦180,000 for each annual renewal. If the account's first paid plan is monthly, it uses the offer and domain benefit and cannot claim them later in another sector.</div>
+  <h3>Sector roadmap</h3>
+  <table><thead><tr><th>Sector</th><th>Workspace focus</th><th>Priority</th></tr></thead><tbody>
+    <tr><td>Estate management</td><td>Properties, units, residents, visitors, charges, maintenance</td><td>Build first</td></tr>
+    <tr><td>Church</td><td>Members, attendance, groups, events, giving records, volunteers</td><td>Planned sector</td></tr>
+    <tr><td>Hotel</td><td>Rooms, reservations, guests, housekeeping, service requests</td><td>Planned sector</td></tr>
+    <tr><td>Restaurant</td><td>Menu, orders, stock, shifts, sales, food operations</td><td>Planned sector</td></tr>
+    <tr><td>Pharmacy &amp; clinic</td><td>Medicine stock, expiry, dispensing, patient visits</td><td>Planned sector</td></tr>
+    <tr><td>Schools &amp; academies</td><td>Student directory, attendance, classes, fee records</td><td>Planned sector</td></tr>
+    <tr><td>Security &amp; fleet</td><td>Staff, posts, shifts, incidents, vehicles</td><td>Planned sector</td></tr>
+    <tr><td>General business</td><td>Customers, inventory, invoices, sales</td><td>Planned sector</td></tr>
+  </tbody></table>
+  <p class="small">Sector names and workflows describe the intended product roadmap. They do not imply every listed feature is already available.</p>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">02 · Plans</div><h2>Free and paid plans by sector</h2>
+  <p class="lead">Every sector has its own free and paid benefits, usage limits, and prices. Plans are designed around that sector's workflows; exact prices and limits are decided sector by sector.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Free plan · proposed</span><h3>Start with the core workflow</h3><ul><li>One organization workspace</li><li>Essential sector records and a simple dashboard</li><li>Basic day-to-day tracking</li><li>A modest allowance for records and team members</li><li>Installable Invlyra workspace on phones</li></ul></div>
+    <div class="card"><span class="tag">Paid plan · proposed</span><h3>Grow capacity and control</h3><ul><li>Higher or expanded record and team limits</li><li>Multiple locations or properties where relevant</li><li>Advanced reports, exports, and history</li><li>Staff roles, approvals, and operational controls</li><li>Automation and sector-specific advanced tools</li></ul></div>
+  </div>
+  <h3>Estate management · first plan definition</h3>
+  <table><thead><tr><th>Free · proposed</th><th>Paid · proposed</th></tr></thead><tbody>
+    <tr><td>One property; up to 20 units and 2 managers; starter resident register</td><td>Multiple properties; up to 100 units and 5 managers</td></tr>
+    <tr><td>Visitor log and basic gate passes</td><td>Expanded visitor controls and searchable history</td></tr>
+    <tr><td>Basic service charge tracking</td><td>More charge types, payment status, overdue views, and reports</td></tr>
+    <tr><td>Basic maintenance request log</td><td>Assignments, status tracking, and exports</td></tr>
+    <tr><td>One administrator and a basic dashboard</td><td>More staff accounts, roles, and management reports</td></tr>
+  </tbody></table>
+  <p class="small"><span class="pill">Estate prices and shared account offer decided</span> Free: ₦0, limited to 1 property, 20 units, and 2 managers. Growth: ₦15,000 monthly; the account's first paid plan can instead be annual at ₦150,000 for year one, renewing at ₦180,000 yearly. Growth has multiple properties, up to 100 units, and 5 managers. Only the first annual offer includes one eligible .com, .app, or .site domain for its first year. Other extensions and additional domains are separate purchases. This pricing and eligibility rule applies to all sectors.</p>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">03 · Sector workspaces</div><h2>Church, hotel, and restaurant</h2>
+  <div class="card"><span class="tag">Church</span><h3>People, services, and ministry operations</h3><p><b>Free foundation:</b> member directory, attendance records, a small number of groups, event calendar, and basic giving/pledge records.</p><p><b>Paid growth:</b> larger membership and group capacity, volunteer coordination, recurring giving records, communication history, multiple campuses, and reports.</p><p class="small">Keep financial records permission-controlled. Payment collection can be connected separately when payments are ready.</p></div>
+  <div class="card"><span class="tag">Hotel</span><h3>Rooms, reservations, and guest service</h3><p><b>Free foundation:</b> room register, reservation calendar, guest records, check-in/check-out tracking, and housekeeping status.</p><p><b>Paid growth:</b> more rooms and staff, multiple properties, room/service reporting, guest requests, occupancy insights, and operational roles.</p><p class="small">Reservation payments and external booking-channel integrations are separate integrations to scope later.</p></div>
+  <div class="card"><span class="tag">Restaurant</span><h3>Menu, orders, stock, and daily operations</h3><p><b>Free foundation:</b> menu items, basic order and sales records, starter stock list, and simple shift/day summary.</p><p><b>Paid growth:</b> larger menus and stock capacity, recipe/ingredient tracking, waste and food-cost reports, staff roles, multiple outlets, and advanced sales history.</p><p class="small">Point-of-sale hardware and payment processing are separate integrations to scope later.</p></div>
+  <div class="callout"><strong>Plan rule:</strong> free and paid features should fit each sector’s own workflow. The same quota or feature list should not be copied across unrelated sectors without review.</div>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">04 · Sector workspaces</div><h2>Other sector foundations</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Pharmacy &amp; clinic</span><h3>Stock and care records</h3><p><b>Free:</b> basic item stock, expiry tracking, and visit records.</p><p><b>Paid:</b> larger catalog, dispensing history, low-stock alerts, staff access, and reports.</p></div>
+    <div class="card"><span class="tag">Schools &amp; academies</span><h3>Students and school operations</h3><p><b>Free:</b> starter student directory, class lists, and attendance.</p><p><b>Paid:</b> larger enrollment, fee tracking, parent communications, staff roles, and reports.</p></div>
+    <div class="card"><span class="tag">Security &amp; fleet</span><h3>People, posts, and vehicles</h3><p><b>Free:</b> starter staff/post register, shift log, and incident records.</p><p><b>Paid:</b> more sites and users, patrol/vehicle history, approvals, and reports.</p></div>
+    <div class="card"><span class="tag">General business</span><h3>Customers, stock, and sales</h3><p><b>Free:</b> starter customer list, inventory, and invoice records.</p><p><b>Paid:</b> higher transaction limits, staff roles, exports, sales trends, and multiple locations.</p></div>
+  </div>
+  <p class="small"><span class="pill">Proposed structure</span> Each sector still needs workflow review, exact plan quotas, and pricing decisions before release. Free plans should allow a real small team to get value; paid plans should unlock growth and stronger control.</p>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">05 · Separate domain service</div><h2>Domain purchases are outside sector plans</h2>
+  <p class="lead">Invlyra's domain service is separate from every sector subscription. Each organization has domain management inside its own workspace, so users can buy or connect domains in context without being required to visit the central Domains page. Buying or connecting a domain does not require an organization to use an Invlyra sector workspace as its public website.</p>
+  <div class="callout"><strong>Applies to every sector:</strong> domain management, organization websites, branded PWAs, and the optional Zyctra AI widget are platform-wide capabilities available to organizations in every sector. They are separate from sector-specific workflows and plan features.</div>
+  <div class="callout"><strong>One-time account offer across sectors:</strong> a new account can choose annual billing for its first paid plan at ₦150,000 for year one, with one eligible .com, .app, or .site domain free for that year. Its next annual renewal is ₦180,000 and does not include another free domain. If the account's first paid plan is monthly at ₦15,000, the offer is consumed without a domain benefit and cannot be claimed later in the same or another sector. The free year starts on the annual payment date.</div>
+  <table><thead><tr><th>Domain rule</th><th>Decision</th></tr></thead><tbody>
+    <tr><td>Eligible free first-year extensions</td><td>.com, .app, or .site</td></tr>
+    <tr><td>Quantity</td><td>One eligible domain with an account's first paid plan, if that first plan is annual</td></tr>
+    <tr><td>Free-year start</td><td>Plan payment date; the clock runs whether or not the customer connects or uses the domain</td></tr>
+    <tr><td>Excluded extension</td><td>.ng is excluded from the promotion because of its higher cost</td></tr>
+    <tr><td>Other extensions or extra domains</td><td>Available for separate purchase at the applicable price</td></tr>
+    <tr><td>Renewal</td><td>Monthly Growth renews at ₦15,000. Annual Growth renews at ₦180,000 after the ₦150,000 first year. Card renewal continues until cancelled. Domain renewals are separate charges.</td></tr>
+    <tr><td>Management</td><td>Each organization can manage domains from its workspace: buy through Invlyra, connect from another registrar, or manage a domain bought through Invlyra</td></tr>
+  </tbody></table>
+  <h3>Websites and installable apps</h3>
+  <ul><li>Every organization can publish an Invlyra-built public website on its Invlyra subdomain, or a verified custom domain after routing is configured.</li><li>Use Invlyra's shared visual system with an organization name, logo, brand color, sector photography, and optional organization cover image. Sector templates provide relevant public sections; organization owners choose the public description, address, map/location link, email, and phone, with visibility controls for contact details.</li><li>The installable PWA is branded with the organization name, logo, and color. It opens the public site when signed out, offers a branded member sign-in, and opens the member's authorized organization workspace after sign-in. Signing out returns to the public organization website. One Invlyra account and existing organization memberships are reused; invitations control membership, and a tenant site must never expose a different organization's workspace.</li><li>Keep private workspace pages and API responses out of offline caches. Cache only the public site and safe static files; while offline, show the last public site and require a connection for private work.</li><li>Organizations can also point a managed domain to an external website. Adding Invlyra branding, installation, or widgets to an external site requires access to that site's configuration.</li></ul>
+  <h3>Payments in the installed app</h3>
+  <p>Across sectors, monthly plans are ₦15,000 and renew at ₦15,000. The account's first paid plan can be annual at ₦150,000 for year one; that annual plan renews at ₦180,000. Both bill automatically by card until cancelled. Starting with monthly billing consumes the account's one-time annual promotion without a free domain. Only the first annual promotion includes one eligible .com, .app, or .site domain for its first year. Owners and admins can view plan status and payment history and manage or cancel renewal from the dashboard. Growth access changes only after Paystack confirms payment or the paid period ends. Domain purchases are separate Paystack orders fulfilled by the domain registrar; show wholesale cost, Invlyra's retail price, registration terms, transfers, DNS controls, receipts, and renewal notices. Use the same billing and promotion eligibility rule as each remaining sector launches.</p>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">06 · Branded sites and AI</div><h2>Each organization gets its own brand</h2>
+  <p class="lead">An organization can publish an Invlyra-built website with its own name and uploaded logo, on an Invlyra subdomain or a domain connected through Invlyra. Visitors can install that branded website on their phones.</p>
+  <h3>Optional Zyctra AI widget</h3>
+  <ul><li>An organization may optionally connect a Zyctra API key generated by its user in Zyctra and add the widget to its website. The AI widget does not build the website.</li><li>Bind each connected key and every AI request to the organization that configured it. The widget can use only that organization's approved website and business information and must never retrieve another organization's data.</li><li>Store keys securely and never expose them in public website code.</li></ul>
+  <div class="callout"><strong>Strict separation:</strong> Organizations have separate workspaces, websites, uploaded branding, AI configuration, and business data. One email identifies one Invlyra account, which may have memberships in multiple organizations. Each organization sees only its own data and members; access requires a separate membership.</div>
+  <p class="small"><strong>Platform administration is separate from organization workspaces.</strong> The platform owner uses a dedicated admin login and password, separate from the normal Invlyra account password used for organization sign-up and sign-in. The platform owner dashboard shows account and organization totals, free and Growth plan counts and names, sector mix, new-user trends, public-site traffic, PWA installs, and offline usage. Revenue and confirmed paid-plan reporting must wait for Paystack billing records. Platform staff get limited roles. Owner-only controls can grant organization memberships, change plan tiers, transfer ownership, suspend/restore and delete accounts or organizations; sensitive changes are audit logged and destructive actions require confirmation. Support password resets use a secure email flow; staff must never view passwords.</p>
+  <p class="small">Organization owners and admins can invite people from the organization workspace. An invitation is tied to an email, grants a defined role, expires after seven days, and can be revoked. The invited person signs in or creates an account with that email, then accepts the invitation. The workspace switcher lists only organizations where the account is a member. Invitation links are shared manually until email delivery is integrated. Email verification should be enabled before relying on invited email addresses as verified identity for sensitive production data.</p>
+  <p class="small">If a domain points to an external website, adding an AI widget or branded install experience requires access to that external website's configuration. Website and AI plan packaging or usage charges still need a pricing decision; domain charges remain separate.</p>
+  <div class="callout"><strong>Implementation status:</strong> the Invlyra-branded organization website editor and published subdomain flow are implemented, with sector templates, organization brand assets, public contact visibility controls, branded member sign-in, and privacy-safe PWA caching. Migrations 0010–0012 are applied to D1. Estate Growth has test-mode Paystack checkout, server verification, webhook validation, timed entitlements, and an annual domain-credit record. Add the Paystack test secret and configure the webhook before end-to-end checkout testing. Live custom domains and domain registration still need Cloudflare custom-hostname routing and a registrar. Organization-to-customer payment collection and the Zyctra widget remain future work.</div>
+  <p class="small">Estate is the only sector open to ordinary public organization signups. Other sectors remain in progress and unavailable to ordinary signups. A designated Invlyra super-admin account is an exception for internal testing: it can create separate Growth workspaces in any sector without subscription checkout. Those sectors still show in-progress tools until they are built. The allowlist is enforced on the server; the exception does not grant access to another organization's data.</p>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>7</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">07 · Delivery principles</div><h2>Build and price with clear boundaries</h2>
+  <ol>
+    <li><b>Finish estate first.</b> Complete its core records and workflows, then define its free and paid quotas.</li>
+    <li><b>Build each sector around its users.</b> Add church, hotel, restaurant, and the other sector workspaces with their own records and navigation.</li>
+    <li><b>Keep organization data private.</b> Scope every read, write, website, and AI retrieval to the signed-in organization and its authorized members.</li>
+    <li><b>Price each sector separately.</b> Define benefits, limits, and prices independently for estate, church, hotel, restaurant, pharmacy, education, security, and general business.</li>
+    <li><b>Keep domain billing separate.</b> Apply the annual-plan domain promotion as a distinct offer; charge separately for excluded extensions, extra domains, and renewals.</li>
+    <li><b>Connect billing integrations after product scope is settled.</b> Define plan entitlements before prices. Then implement Paystack checkout, webhook-confirmed entitlements, receipts, cancellation/refund handling, and distinct organization collection flows only after merchant and settlement rules are agreed.</li>
+  </ol>
+  <h3>Decision status</h3>
+  <table><thead><tr><th>Confirmed</th><th>Still to define</th></tr></thead><tbody>
+    <tr><td>Shared sector pricing: ₦15,000 monthly; one account's first paid annual plan is ₦150,000 for year one and renews at ₦180,000. An account starting monthly consumes its one-time offer without a free domain. Only the first annual plan includes one .com, .app, or .site domain for the first year. Estate is the only live public sector; other sectors follow the same pricing rule as they launch.</td><td>Paystack test/live credentials and the feature limits for the remaining sectors.</td></tr>
+    <tr><td>Domain service is separately paid and managed through Invlyra.</td><td>Domain catalog pricing, transfer/renewal workflow, and promotion eligibility terms.</td></tr>
+    <tr><td>One annual first-year domain benefit is available only when the account's first paid plan is annual; monthly-first accounts never gain it later. Other extensions, additional domains, and renewals are separately priced.</td><td>Registrar wholesale cost, Invlyra retail domain prices, transfer workflow, and DNS/domain-management integration.</td></tr>
+    <tr><td>Organization-owned branding, sector-shaped public websites, public contact visibility controls, branded member sign-in, and a PWA that returns to the public site on sign-out are the shared cross-sector product direction.</td><td>Website and AI plan packaging; Paystack merchant/settlement model; whether organizations collect payments from their own users; and payment fees, currencies, refunds, and receipts.</td></tr>
+    <tr><td>One account can join multiple organizations through email-bound invitations; memberships and workspace data stay organization-scoped.</td><td>Email verification and automatic invitation email delivery.</td></tr>
+    <tr><td>Owners and admins can invite members with organization-scoped roles; invites expire and can be revoked.</td><td>Member role changes and removal, invitation rate limits, and an audit history for access changes.</td></tr>
+    <tr><td>Platform owner dashboard is separate from the organization app; staff receive role-limited access, with platform metrics, privacy-light traffic analytics, organization access controls, and audited suspension/deletion.</td><td>Connect Paystack for revenue and confirmed paid-account reporting; connect email for secure password-reset support; define and enforce server-side plan entitlements.</td></tr>
+  </tbody></table>
+  <p class="small">This blueprint records agreed product direction and clearly labels proposed feature packaging. Decide open pricing and campaign terms before publishing them to customers.</p>
+  <p class="small"><strong>Cloudflare setup reminder (deferred):</strong> before domain features are built, create a scoped Cloudflare API token for the Invlyra account with Account → Registrar → Edit and Zone → SSL and Certificates → Edit for invlyra.com; add Zone → DNS → Edit only if DNS automation needs it. The current Wrangler login is read-only for zones and lacks these permissions. The account owner must also configure a default payment method and registrant contact and accept Cloudflare's domain registration agreement. Then enable Cloudflare for SaaS, set the fallback origin and validation, and implement customer custom-hostname routing. No domain has been purchased and no registrar or SaaS setup has been completed. Domain purchases need clear customer confirmation and price/renewal disclosure. Secure Zyctra widget support remains separate: obtain its developer API instructions later, then build organization-scoped key storage and a server-side proxy. Email and Paystack remain the final integrations.</p>
+  <div class="footer"><span>Invlyra · Multi-Sector Product Blueprint</span><span>8</span></div>
+</section>
+</body>
+</html>

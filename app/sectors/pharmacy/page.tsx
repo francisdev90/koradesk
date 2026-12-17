@@ -23,7 +23,7 @@ export default function PharmacySectorPage() {
           'Up to 100 product records and 2 team accounts',
           'Stock, batch, and expiry records',
           'Daily sales and expense log',
-          'Installable pharmacy website with a KoraDesk web address',
+          'Installable pharmacy website with a Invlyra web address',
         ],
         growthLimits: [
           'One location, up to 1,000 product records and 5 team accounts',

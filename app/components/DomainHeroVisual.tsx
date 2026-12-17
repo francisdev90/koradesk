@@ -1,12 +1,12 @@
-'use client';
+﻿'use client';
 
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, Globe2, Search } from 'lucide-react';
 import AutoImageSlider from './AutoImageSlider';
 
 const slides = [
-  { src: '/images/hero-domain-slide-1.jpg', alt: 'Nigerian professional working at a laptop in a Lagos office' },
-  { src: '/images/hero-domain-slide-2.jpg', alt: 'Two Nigerian colleagues working on laptops in Abuja' },
+  { src: '/images/invlyra-global/domain-website.jpg', alt: 'Colleagues planning work together around a laptop' },
+  { src: '/images/invlyra-global/domain-laptop.jpg', alt: 'A support team member speaking with a customer' },
 ];
 
 export default function DomainHeroVisual() {
@@ -23,8 +23,8 @@ export default function DomainHeroVisual() {
   };
 
   return (
-    <div className="domain-hero-stage" role="group" aria-label="Domain search preview">
-      <AutoImageSlider slides={slides} className="domain-hero-slider" label="Nigerian teams building their online presence" />
+    <div className="domain-hero-stage" role="group" aria-label="Domain search example">
+      <AutoImageSlider slides={slides} className="domain-hero-slider" label="Teams building their online presence" />
       <div className="domain-image-shade" />
       <div className="domain-photo-tag"><Globe2 className="h-4 w-4" /> Your name on the web</div>
       <form className="domain-floating-search" onSubmit={checkDomain}>
@@ -34,9 +34,10 @@ export default function DomainHeroVisual() {
           <input id="domain-search" value={domain} onChange={(event) => setDomain(event.target.value)} placeholder="Type a name or domain" aria-describedby="domain-search-message" />
           <button type="submit">Search <ArrowRight className="h-4 w-4" /></button>
         </div>
-        <div className="domain-ending-list"><span>.com.ng</span><span>.ng</span><span>.org.ng</span><span>.edu.ng</span></div>
+        <div className="domain-ending-list"><span>.com</span><span>.site</span><span>.app</span><span>.org</span></div>
         <p id="domain-search-message" className="domain-search-message" aria-live="polite">{message || 'Search your preferred name and compare domain endings.'}</p>
       </form>
     </div>
   );
 }
+

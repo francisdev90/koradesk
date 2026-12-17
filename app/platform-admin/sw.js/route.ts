@@ -1,0 +1,6 @@
+export const runtime = "edge";
+
+export async function GET() {
+  const script = `self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim())); self.addEventListener('fetch', (event) => { const request = event.request; const url = new URL(request.url); if (request.method !== 'GET' || url.origin !== self.location.origin || request.mode !== 'navigate' || !url.pathname.startsWith('/platform-admin/')) return; event.respondWith(fetch(request).catch(() => new Response('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin is offline</title><main style="font:16px system-ui;max-width:34rem;margin:15vh auto;padding:2rem;color:#17251b"><h1>Admin is offline</h1><p>Reconnect to the internet to sign in and access platform data. Admin records are not saved for offline viewing.</p></main>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }))); });`;
+  return new Response(script, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600", "Service-Worker-Allowed": "/platform-admin/" } });
+}
