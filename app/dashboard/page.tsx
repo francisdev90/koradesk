@@ -18,7 +18,7 @@ export default async function DashboardRouter() {
 
   const platformOwner = isSuperAdminEmail(session.user.email);
   if (platformOwner && !await getPlatformOwnerSession(env.DB, requestHeaders, env.AUTH_SECRET)) redirect("/platform-admin/enter");
-  if (await getPlatformRole(env.DB, session.user.email)) redirect("/platform-admin");
+  if (!platformOwner && await getPlatformRole(env.DB, session.user.email)) redirect("/platform-admin");
 
   const organization = await getCurrentOrganizationForUser(env.DB, session.user.id, requestHeaders);
   if (!organization) redirect(platformOwner ? "/dashboard/admin-workspaces" : "/sign-up");
