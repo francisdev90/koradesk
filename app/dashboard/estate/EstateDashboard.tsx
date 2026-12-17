@@ -23,6 +23,7 @@ type EstateRecord = {
   updatedAt: number;
 };
 type EstateProperty = { id: string; name: string; address: string | null; created_at: number };
+export type EstateDashboardView = "overview" | "units" | "visitors" | "maintenance" | "charges" | "expenses";
 
 const fieldClass = "mt-1.5 min-h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-sm text-[#18241b] outline-none placeholder:text-black/35 focus:border-emerald-700 focus:ring-4 focus:ring-emerald-800/10 dark:border-white/15 dark:bg-[#0e1510] dark:text-white";
 const cardClass = "rounded-2xl border border-black/[.07] bg-white p-5 dark:border-white/[.08] dark:bg-[#101612]";
@@ -48,6 +49,7 @@ export default function EstateDashboard({
   role,
   managerCount,
   introOfferEligible,
+  view,
   billingNotice,
 }: {
   organizationName: string;
@@ -60,6 +62,7 @@ export default function EstateDashboard({
   role: "owner" | "admin" | "member";
   managerCount: number;
   introOfferEligible: boolean;
+  view: EstateDashboardView;
   billingNotice?: "success" | "failed";
 }) {
   const canManage = role !== "member";
@@ -88,6 +91,8 @@ export default function EstateDashboard({
   const totalUnitCount = records.filter((record) => record.type === "estate_unit").length;
   const unitLimit = plan === "growth" ? 100 : 20;
   const managerLimit = plan === "growth" ? 5 : 2;
+  const isOverview = view === "overview";
+  const navClass = (active: boolean) => `flex min-h-10 items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${active ? "bg-[#eaf2eb] font-semibold text-[#173c27] dark:bg-[#1a2a1e] dark:text-[#c1e6c9]" : "text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"}`;
 
   async function addProperty(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -213,14 +218,14 @@ export default function EstateDashboard({
           </Link>
           <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[.17em] text-black/35 dark:text-white/35">Estate workspace</p>
           <nav className="space-y-1 text-sm">
-            <a href="#overview" className="flex items-center gap-3 rounded-xl bg-[#eaf2eb] px-3 py-2.5 font-semibold text-[#173c27] dark:bg-[#1a2a1e] dark:text-[#c1e6c9]"><Building2 className="h-4 w-4" />Overview</a>
-            <a href="#residents" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><UsersRound className="h-4 w-4" />Units & residents</a>
-            <a href="#gate" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><KeyRound className="h-4 w-4" />Visitor gate</a>
-            <a href="#maintenance" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><Wrench className="h-4 w-4" />Maintenance</a>
-            <a href="#levies" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><ReceiptText className="h-4 w-4" />Service charges</a>
-            {plan === "growth" && <a href="#expenses" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><ReceiptText className="h-4 w-4" />Expenses & reports</a>}
-            <Link href="/dashboard/team" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><UsersRound className="h-4 w-4" />Team access</Link>
-            <Link href="/dashboard/website" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-black/55 hover:bg-black/[.04] dark:text-white/55 dark:hover:bg-white/[.06]"><Globe2 className="h-4 w-4" />Website & domains</Link>
+            <Link href="/dashboard/estate" className={navClass(isOverview)}><Building2 className="h-4 w-4" />Overview</Link>
+            <Link href="/dashboard/estate/units" className={navClass(view === "units")}><UsersRound className="h-4 w-4" />Units & residents</Link>
+            <Link href="/dashboard/estate/visitors" className={navClass(view === "visitors")}><KeyRound className="h-4 w-4" />Visitor gate</Link>
+            <Link href="/dashboard/estate/maintenance" className={navClass(view === "maintenance")}><Wrench className="h-4 w-4" />Maintenance</Link>
+            <Link href="/dashboard/estate/charges" className={navClass(view === "charges")}><ReceiptText className="h-4 w-4" />Service charges</Link>
+            {plan === "growth" && <Link href="/dashboard/estate/expenses" className={navClass(view === "expenses")}><ReceiptText className="h-4 w-4" />Expenses & reports</Link>}
+            <Link href="/dashboard/team" className={navClass(false)}><UsersRound className="h-4 w-4" />Team access</Link>
+            <Link href="/dashboard/website" className={navClass(false)}><Globe2 className="h-4 w-4" />Website & domains</Link>
           </nav>
           <div className="mt-auto border-t border-black/[.07] pt-4 dark:border-white/[.08]">
             <p className="truncate px-3 pb-3 text-xs text-black/45 dark:text-white/45">{organizationName}</p>
@@ -235,20 +240,32 @@ export default function EstateDashboard({
             <div className="ml-auto flex items-center gap-2 sm:gap-3"><OrganizationSwitcher organizations={organizations} currentOrganizationId={organizationId} /><Link href="/dashboard/website" className="inline-flex h-9 items-center gap-2 rounded-xl border border-black/10 px-2.5 text-xs font-semibold text-black/60 hover:bg-black/[.04] dark:border-white/15 dark:text-white/60 dark:hover:bg-white/[.06]" aria-label="Website and domains"><Globe2 className="h-4 w-4" /><span className="hidden sm:inline">Website</span></Link><Link href="/dashboard/team" className="grid h-9 w-9 place-items-center rounded-xl border border-black/10 text-black/50 hover:bg-black/[.04] dark:border-white/15 dark:text-white/55 dark:hover:bg-white/[.06]" aria-label="Organization team access"><UsersRound className="h-4 w-4" /></Link><span className="hidden h-9 w-9 place-items-center rounded-full bg-[#dceade] text-xs font-bold text-[#173c27] dark:bg-[#1c3022] dark:text-emerald-200 sm:grid">{userName.slice(0, 1).toUpperCase()}</span><span className="lg:hidden"><SignOutButton compact /></span></div>
           </header>
 
+          <nav aria-label="Estate dashboard sections" className="mb-5 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+            <Link href="/dashboard/estate" className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${isOverview ? "border-[#173c27] bg-[#173c27] text-white" : "border-black/10 bg-white text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60"}`}>Overview</Link>
+            <Link href="/dashboard/estate/units" className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${view === "units" ? "border-[#173c27] bg-[#173c27] text-white" : "border-black/10 bg-white text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60"}`}>Units</Link>
+            <Link href="/dashboard/estate/visitors" className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${view === "visitors" ? "border-[#173c27] bg-[#173c27] text-white" : "border-black/10 bg-white text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60"}`}>Visitors</Link>
+            <Link href="/dashboard/estate/maintenance" className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${view === "maintenance" ? "border-[#173c27] bg-[#173c27] text-white" : "border-black/10 bg-white text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60"}`}>Maintenance</Link>
+            <Link href="/dashboard/estate/charges" className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${view === "charges" ? "border-[#173c27] bg-[#173c27] text-white" : "border-black/10 bg-white text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60"}`}>Charges</Link>
+            {plan === "growth" && <Link href="/dashboard/estate/expenses" className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold ${view === "expenses" ? "border-[#173c27] bg-[#173c27] text-white" : "border-black/10 bg-white text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60"}`}>Expenses</Link>}
+            <Link href="/dashboard/estate/billing" className="min-h-10 shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60">Billing</Link>
+            <Link href="/dashboard/team" className="min-h-10 shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60">Team</Link>
+            <Link href="/dashboard/website" className="min-h-10 shrink-0 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-black/60 dark:border-white/15 dark:bg-[#101612] dark:text-white/60">Website</Link>
+          </nav>
+
           {billingNotice === "success" && <p role="status" className="mb-5 rounded-xl border border-emerald-900/10 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">Payment confirmed. Estate Growth is now active for this organization.</p>}
           {billingNotice === "failed" && <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Payment was not confirmed. No Growth access was added. You can retry checkout when ready.</p>}
           <div className="mb-5 flex justify-end"><Link href="/dashboard/estate/billing" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-black/10 bg-white px-3 text-xs font-semibold dark:border-white/15 dark:bg-[#101612]"><ReceiptText className="h-3.5 w-3.5" />Billing and payments</Link></div>
-          {plan === "free" && canManage && <section className="mb-6 grid gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 dark:border-emerald-200/10 dark:bg-[#101612] sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p className="text-sm font-semibold">Upgrade Estate to Growth</p><p className="mt-1 text-xs leading-5 text-black/55 dark:text-white/55">Monthly is ₦15,000. {introOfferEligible ? "Your first annual plan is ₦150,000 for year one and includes one .com, .app, or .site domain for that year; renewal is ₦180,000." : "Annual billing is ₦180,000 per year; this account has used its first-plan offer."} Plans renew automatically by card until cancelled.</p></div><EstateGrowthCheckoutButton cycle="monthly" label="Monthly · ₦15,000" /><EstateGrowthCheckoutButton cycle="yearly" label={introOfferEligible ? "First year · ₦150,000" : "Yearly · ₦180,000"} /></section>}
+          {plan === "free" && canManage && isOverview && <section className="mb-6 grid gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 dark:border-emerald-200/10 dark:bg-[#101612] sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p className="text-sm font-semibold">Upgrade Estate to Growth</p><p className="mt-1 text-xs leading-5 text-black/55 dark:text-white/55">Monthly is ₦15,000. {introOfferEligible ? "Your first annual plan is ₦150,000 for year one and includes one .com, .app, or .site domain for that year; renewal is ₦180,000." : "Annual billing is ₦180,000 per year; this account has used its first-plan offer."} Plans renew automatically by card until cancelled.</p></div><EstateGrowthCheckoutButton cycle="monthly" label="Monthly · ₦15,000" /><EstateGrowthCheckoutButton cycle="yearly" label={introOfferEligible ? "First year · ₦150,000" : "Yearly · ₦180,000"} /></section>}
 
           <div id="overview" className="mx-auto max-w-6xl">
-            <section className="mb-6 overflow-hidden rounded-[28px] bg-[#102218] p-6 text-white sm:p-9">
+            <section className={isOverview ? "mb-6 overflow-hidden rounded-[28px] bg-[#102218] p-6 text-white sm:p-9" : "hidden"}>
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <div className="max-w-2xl"><span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-white/65"><Building2 className="h-3.5 w-3.5" />Estate & Facility · {plan === "growth" ? "Growth" : "Free"} plan</span><h1 className="mt-5 text-3xl font-light tracking-tight sm:text-4xl">Welcome, {userName.split(" ")[0]}.</h1><p className="mt-2 text-sm leading-6 text-white/60">{organizationName} · manage your residents, visitors, and estate charges in one place.</p></div>
-                <a href="#residents" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#142319] transition hover:bg-white/90">Open property register<ArrowRight className="h-4 w-4" /></a>
+                <Link href="/dashboard/estate/units" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#142319] transition hover:bg-white/90">Open property register<ArrowRight className="h-4 w-4" /></Link>
               </div>
             </section>
 
-            <section className="mb-6 rounded-2xl border border-black/[.07] bg-white p-4 dark:border-white/[.08] dark:bg-[#101612] sm:flex sm:items-center sm:justify-between sm:gap-5">
+            <section className={isOverview ? "mb-6 rounded-2xl border border-black/[.07] bg-white p-4 dark:border-white/[.08] dark:bg-[#101612] sm:flex sm:items-center sm:justify-between sm:gap-5" : "hidden"}>
               <div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-3 text-xs"><span className="font-semibold">Estate {plan === "growth" ? "Growth" : "Free"} plan</span><span className="text-black/50 dark:text-white/50">{totalUnitCount}/{unitLimit} units · {managerCount}/{managerLimit} managers</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-black/[.06] dark:bg-white/[.08]"><div className="h-full rounded-full bg-emerald-700 transition-all" style={{ width: `${Math.min(100, (totalUnitCount / unitLimit) * 100)}%` }} /></div></div>
               {plan === "free" && <p className="mt-3 text-xs leading-5 text-black/50 dark:text-white/50 sm:mt-0 sm:max-w-xs">Growth supports up to 100 units and 5 managers. Paid activation will open with billing.</p>}
             </section>
@@ -259,7 +276,7 @@ export default function EstateDashboard({
               {newPropertyOpen && canManage && <form onSubmit={(event) => void addProperty(event)} className="mt-4 grid gap-3 border-t border-black/[.06] pt-4 dark:border-white/[.08] sm:grid-cols-2"><label className="text-xs font-medium text-black/60 dark:text-white/60">Property name<input className={fieldClass} name="propertyName" minLength={2} maxLength={100} required placeholder="North Estate" /></label><label className="text-xs font-medium text-black/60 dark:text-white/60">Address (optional)<input className={fieldClass} name="propertyAddress" maxLength={300} placeholder="Street, city" /></label><div><button disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#173c27] px-4 text-xs font-semibold text-white disabled:opacity-60"><CirclePlus className="h-3.5 w-3.5" />Save property</button></div></form>}
             </section>
 
-            <div className="mb-8 grid gap-3 sm:grid-cols-3">
+            <div className={isOverview ? "mb-8 grid gap-3 sm:grid-cols-3" : "hidden"}>
               <Metric icon={<UsersRound className="h-4 w-4" />} label="Registered units" value={units.length.toLocaleString("en-NG")} />
               <Metric icon={<DoorOpen className="h-4 w-4" />} label="Visitors expected" value={expectedVisitors.toLocaleString("en-NG")} />
               <Metric icon={<ReceiptText className="h-4 w-4" />} label="Unpaid estate charges" value={naira.format(unpaidTotal / 100)} />
@@ -267,8 +284,8 @@ export default function EstateDashboard({
 
             {message && <p role="status" className="mb-5 rounded-xl border border-emerald-900/10 bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-200/10 dark:bg-emerald-200/[.07] dark:text-emerald-100">{message}</p>}
 
-            <div className="grid gap-5 xl:grid-cols-2">
-              <section id="residents" className={`${cardClass} scroll-mt-6`}>
+            <div className={isOverview ? "grid gap-5 xl:grid-cols-2" : "space-y-5"}>
+              <section className={view === "overview" || view === "units" ? cardClass : "hidden"}>
                 <SectionHeading icon={<UsersRound className="h-4 w-4" />} eyebrow="Property register" title="Units & residents" description="Keep each unit’s primary resident and phone number easy to find." />
                 {canManage && <form key={editingUnit?.id || "new-unit"} onSubmit={(event) => submitRecord(event, "estate_unit", editingUnit || undefined)} className="mt-5 grid gap-3 sm:grid-cols-2">
                   <input type="hidden" name="propertyId" value={editingUnit ? value(editingUnit, "propertyId") : activePropertyId} />
@@ -284,7 +301,7 @@ export default function EstateDashboard({
                 </div>
               </section>
 
-              <section id="gate" className={`${cardClass} scroll-mt-6`}>
+              <section className={view === "overview" || view === "visitors" ? cardClass : "hidden"}>
                 <SectionHeading icon={<KeyRound className="h-4 w-4" />} eyebrow="Gate desk" title="Visitor passes" description="Create a six-digit gate pass and record arrivals and departures." />
                 {units.length === 0 ? <div className="mt-5"><EmptyState title="Add a resident first" text="Visitor passes are linked to a host unit. Add the unit in the property register to get started." /></div> : canManage ? <form onSubmit={(event) => submitRecord(event, "estate_visitor")} className="mt-5 grid gap-3 sm:grid-cols-2">
                   <input type="hidden" name="propertyId" value={activePropertyId} />
@@ -301,7 +318,7 @@ export default function EstateDashboard({
                 </div>
               </section>
 
-              <section id="levies" className={`${cardClass} scroll-mt-6 xl:col-span-2`}>
+              <section className={`${view === "overview" || view === "charges" ? cardClass : "hidden"} xl:col-span-2`}>
                 <div className="flex flex-wrap items-start justify-between gap-3"><SectionHeading icon={<ReceiptText className="h-4 w-4" />} eyebrow="Estate accounts" title="Service charges & levies" description="Record a charge for a unit, track payment, and see the outstanding balance." />{plan === "growth" && <button type="button" onClick={() => setOverdueOnly((current) => !current)} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-black/10 px-3 text-xs font-semibold dark:border-white/15">{overdueOnly ? "Show all charges" : "Overdue view"}</button>}</div>
                 {units.length === 0 ? <div className="mt-5"><EmptyState title="Add a resident first" text="Charges are assigned to a registered unit. Add the unit in the property register to begin." /></div> : canManage ? <form onSubmit={(event) => submitRecord(event, "estate_levy")} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <input type="hidden" name="propertyId" value={activePropertyId} />
@@ -316,7 +333,7 @@ export default function EstateDashboard({
                   {levies.length === 0 ? <EmptyState title="No estate charges recorded" text="Charges you create will show their type, unit, billing period, payment status, and amount here." /> : visibleLevies.length === 0 ? <EmptyState title="No overdue charges" text="There are no unpaid charges past their due date." /> : <div className="divide-y divide-black/[.06] dark:divide-white/[.08]">{visibleLevies.map((levy) => { const isOverdue = levy.status === "unpaid" && Boolean(value(levy, "dueDate")) && value(levy, "dueDate") < today; return <article key={levy.id} className="flex flex-wrap items-center gap-3 px-4 py-3"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[#f2f4f1] text-[#4d5a50] dark:bg-white/[.06] dark:text-white/65"><ReceiptText className="h-4 w-4" /></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold">{levy.details.chargeType === "diesel_levy" ? "Diesel levy" : "Service charge"} · Unit {value(levy, "unitNumber")} · {value(levy, "period")}</p><p className="mt-0.5 text-xs text-black/45 dark:text-white/45">{value(levy, "residentName")}{value(levy, "dueDate") ? ` · Due ${formatDate(value(levy, "dueDate"))}` : ""}{levy.status === "paid" && levy.details.paidAt ? ` · Paid ${formatDate(Number(levy.details.paidAt))}` : ""}</p></div><StatusBadge status={isOverdue ? "overdue" : levy.status} /><p className="min-w-28 text-right text-sm font-semibold">{naira.format(Number(levy.details.amountKobo ?? 0) / 100)}</p><div className="flex gap-2">{canManage && (levy.status === "unpaid" ? <ActionButton onClick={() => updateStatus(levy, "paid")}><Check className="h-3.5 w-3.5" />Mark paid</ActionButton> : <ActionButton onClick={() => updateStatus(levy, "unpaid")}>Mark unpaid</ActionButton>)}{canManage && <ActionButton onClick={() => removeRecord(levy)}><Trash2 className="h-3.5 w-3.5" />Delete</ActionButton>}</div></article>; })}</div>}
                 </div>
               </section>
-              <section id="maintenance" className={`${cardClass} scroll-mt-6 xl:col-span-2`}>
+              <section className={`${view === "overview" || view === "maintenance" ? cardClass : "hidden"} xl:col-span-2`}>
                 <SectionHeading icon={<Wrench className="h-4 w-4" />} eyebrow="Property care" title="Maintenance requests" description={plan === "growth" ? "Assign responsibility and move each repair through to completion." : "Keep a clear log of repair needs. Growth adds assignment and progress tracking."} />
                 {units.length === 0 ? <div className="mt-5"><EmptyState title="Add a resident first" text="Maintenance requests are linked to a property unit. Add a unit to begin." /></div> : canManage ? <form onSubmit={(event) => submitRecord(event, "estate_maintenance")} className="mt-5 grid gap-3 sm:grid-cols-2">
                   <input type="hidden" name="propertyId" value={activePropertyId} />
@@ -330,7 +347,7 @@ export default function EstateDashboard({
                   {maintenance.length === 0 ? <EmptyState title="No maintenance requests yet" text="New repair needs will appear here for the management team." /> : maintenance.map((item) => <article key={item.id} className="flex flex-wrap items-start gap-3 rounded-xl border border-black/[.06] p-4 dark:border-white/[.08]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#f2f4f1] text-[#4d5a50] dark:bg-white/[.06] dark:text-white/65"><Wrench className="h-4 w-4" /></span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><p className="text-sm font-semibold">{item.title}</p><StatusBadge status={item.status} /></div><p className="mt-1 text-xs text-black/45 dark:text-white/45">Unit {value(item, "unitNumber")} · {value(item, "residentName")}{value(item, "assignedTo") ? ` · Assigned to ${value(item, "assignedTo")}` : ""}</p><p className="mt-2 text-sm leading-5 text-black/65 dark:text-white/65">{value(item, "description")}</p><div className="mt-3 flex flex-wrap gap-2">{canManage && plan === "growth" && item.status !== "resolved" && <><ActionButton onClick={() => updateStatus(item, item.status === "in_progress" ? "open" : "in_progress")}>{item.status === "in_progress" ? "Reopen" : "Mark in progress"}</ActionButton><ActionButton onClick={() => updateStatus(item, "resolved")}><Check className="h-3.5 w-3.5" />Resolve</ActionButton></>}{canManage && <ActionButton onClick={() => removeRecord(item)}><Trash2 className="h-3.5 w-3.5" />Delete</ActionButton>}</div></div></article>)}
                 </div>
               </section>
-              <section id="expenses" className={`${cardClass} scroll-mt-6 xl:col-span-2`}>
+              <section className={`${view === "overview" || view === "expenses" ? cardClass : "hidden"} xl:col-span-2`}>
                 <div className="flex flex-wrap items-start justify-between gap-3"><SectionHeading icon={<ReceiptText className="h-4 w-4" />} eyebrow="Growth tools" title="Property expenses" description="Keep operating costs with the property records and export a complete estate report." />{plan === "growth" && <a href="/api/estate/reports" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-black/10 px-3 text-xs font-semibold dark:border-white/15"><ArrowRight className="h-3.5 w-3.5" />Download CSV report</a>}</div>
                 {plan === "growth" ? <>
                   {canManage && <form onSubmit={(event) => submitRecord(event, "estate_expense")} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
