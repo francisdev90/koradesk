@@ -95,7 +95,7 @@ export default function EstateSectorPage() {
                 <span className="text-xs font-semibold uppercase tracking-[.16em] text-black/45 dark:text-white/45">Free</span>
                 <h3 className="mt-3 text-2xl font-semibold">Estate Starter</h3>
                 <p className="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">For a small community that wants to move beyond scattered notes and spreadsheets.</p>
-                <p className="mt-6 text-4xl font-light">â‚¦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
+                <p className="mt-6 text-4xl font-light">₦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
                 <ul className="mt-7 space-y-3">
                   {freeFeatures.map((feature) => <PlanFeature key={feature}>{feature}</PlanFeature>)}
                 </ul>

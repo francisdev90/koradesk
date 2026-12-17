@@ -28,7 +28,7 @@ export default function Footer() {
           <h4 className="font-bold text-sm uppercase tracking-wider">Contact & Support</h4>
           <ul className="space-y-2.5 text-sm text-black/60 dark:text-white/60">
             <li className="flex items-center gap-2"><Mail className="w-4 h-4" /><a href="mailto:support@invlyra.com" className="hover:underline">support@invlyra.com</a></li>
-            <li><Link href="/contact" className="inline-block mt-1 font-bold text-xs underline">Visit Contact Hub â†’</Link></li>
+            <li><Link href="/contact" className="inline-block mt-1 font-bold text-xs underline">Visit contact page →</Link></li>
           </ul>
         </div>
         <div className="space-y-3 flex flex-col justify-between">
@@ -40,12 +40,11 @@ export default function Footer() {
         </div>
       </div>
       <div className="max-w-7xl mx-auto pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-black/50 dark:text-white/50 gap-4">
-        <p>Â© 2026 Invlyra. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Invlyra. All rights reserved.</p>
         <div className="flex items-center gap-4">
           <Link href="/terms" className="hover:text-black dark:hover:text-white">Terms</Link>
           <Link href="/privacy" className="hover:text-black dark:hover:text-white">Privacy</Link>
           <Link href="/cookies" className="hover:text-black dark:hover:text-white">Cookies</Link>
-          <a href="https://zyctra.com" target="_blank" rel="noreferrer" className="font-semibold text-black dark:text-white hover:underline">Powered by Zyctra AI â†—</a>
         </div>
       </div>
     </footer>

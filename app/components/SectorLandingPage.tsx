@@ -74,7 +74,7 @@ export default function SectorLandingPage({ sector }: { sector: SectorLandingCon
                 <span className="text-xs font-semibold uppercase tracking-[.16em] text-black/45 dark:text-white/45">Planned free plan</span>
                 <h3 className="mt-3 text-2xl font-semibold">Starter</h3>
                 <p className="mt-2 text-sm leading-6 text-black/60 dark:text-white/60">Get the essentials organized without a monthly subscription.</p>
-                <p className="mt-6 text-4xl font-light">â‚¦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
+                <p className="mt-6 text-4xl font-light">₦0 <span className="text-base text-black/45 dark:text-white/45">/ month</span></p>
                 <ul className="mt-7 space-y-3">{sector.freeLimits.map((item) => <PlanFeature key={item}>{item}</PlanFeature>)}</ul>
               </div>
               <span className="mt-8 inline-flex min-h-12 items-center justify-center rounded-2xl border border-black/10 px-5 py-3 text-sm font-semibold text-black/40 dark:border-white/10 dark:text-white/40">Opens when this sector launches</span>

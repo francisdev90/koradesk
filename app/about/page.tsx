@@ -38,7 +38,7 @@ export default function AboutPage() {
               Invlyra was conceptualized and engineered by <Link href="https://francisshakur.com" target="_blank" className="font-bold underline hover:text-black dark:hover:text-white">Francis Shakur</Link>, a software engineer and digital innovator. Invlyra is designed to bring everyday workflows and records into one clear workspace.
             </p>
             <p className="text-black/70 dark:text-white/70 text-base sm:text-lg leading-relaxed">
-              Rather than relying on bloated foreign software or complicated enterprise deployments, Invlyra provides lightweight, installable Progressive Web Apps (PWAs) that run effortlessly on any mobile phone, tablet, or desktop computerâ€”even on fluctuating network bandwidth.
+              Rather than relying on bloated foreign software or complicated enterprise deployments, Invlyra provides lightweight, installable Progressive Web Apps (PWAs) that run effortlessly on any mobile phone, tablet, or desktop computer—even on fluctuating network bandwidth.
             </p>
             <div className="pt-4">
               <Link href="https://francisshakur.com" target="_blank" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-black text-white dark:bg-white dark:text-black font-bold text-sm hover:opacity-90 transition-all shadow-lg">
@@ -127,7 +127,7 @@ export default function AboutPage() {
           <p className="text-black/60 dark:text-white/60 text-lg">Explore our sector solutions or choose a pricing plan today.</p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
             <Link href="/pricing" className="bg-black text-white dark:bg-white dark:text-black px-8 py-4 rounded-2xl font-bold hover:opacity-90 transition-all shadow-xl">
-              View Pricing â‚¦
+              View pricing →
             </Link>
             <Link href="/contact" className="border-2 border-black dark:border-white px-8 py-4 rounded-2xl font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
               Contact Support
