@@ -26,9 +26,12 @@ export async function verifyAndApplyPaystackPayment(reference: string) {
   const verification = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
     headers: { Authorization: `Bearer ${key}` },
   });
-  const result = await verification.json() as { status?: boolean; data?: { status?: string; amount?: number; currency?: string; reference?: string; customer?: { customer_code?: string }; authorization?: { authorization_code?: string; reusable?: boolean }; subscription_code?: string; subscription?: { subscription_code?: string; status?: string; next_payment_date?: string } } };
+  const result = await verification.json() as { status?: boolean; data?: { status?: string; amount?: number; requested_amount?: number; fees?: number | null; currency?: string; reference?: string; customer?: { customer_code?: string }; authorization?: { authorization_code?: string; reusable?: boolean }; subscription_code?: string; subscription?: { subscription_code?: string; status?: string; next_payment_date?: string } } };
   const data = result.data;
-  if (!verification.ok || !result.status || data?.status !== "success" || data.reference !== reference || data.amount !== transaction.amount_kobo || data.currency !== transaction.currency) {
+  const amountMatches = data?.requested_amount === transaction.amount_kobo
+    ? Number.isSafeInteger(data.amount) && Number.isSafeInteger(data.fees) && data.amount === transaction.amount_kobo + (data.fees ?? -1)
+    : data?.amount === transaction.amount_kobo;
+  if (!verification.ok || !result.status || data?.status !== "success" || data.reference !== reference || !amountMatches || data.currency !== transaction.currency) {
     return { ok: false, error: "Paystack has not confirmed the expected payment." };
   }
 
